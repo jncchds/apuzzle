@@ -27,6 +27,7 @@ import 'package:apuzzle/puzzles/hues/hues_generator.dart';
 import 'package:apuzzle/puzzles/hues/hues_model.dart';
 import 'package:apuzzle/puzzles/pop/pop_model.dart';
 import 'package:apuzzle/puzzles/rails/rails_model.dart';
+import 'package:apuzzle/puzzles/dots/dots_model.dart';
 import 'package:apuzzle/puzzles/signs/signs_model.dart';
 import 'package:apuzzle/ui/app_router.dart';
 import 'package:apuzzle/ui/explain_panel.dart';
@@ -147,8 +148,8 @@ void main() {
           state = grid;
         }
 
-        // Some pencil marks on Cages and Signs: two to four candidates in a few empty cells.
-        if ((puzzle is CagesPuzzle || puzzle is SignsPuzzle) && state is ValueGrid) {
+        // Some pencil marks on Cages, Signs and Buttons: two to four candidates in a few empty cells.
+        if ((puzzle is CagesPuzzle || puzzle is SignsPuzzle || puzzle is DotsPuzzle) && state is ValueGrid) {
           final p = puzzle as LatinPuzzle;
           var grid = state;
           var n = 0;

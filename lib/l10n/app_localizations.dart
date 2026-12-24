@@ -322,6 +322,12 @@ abstract class AppLocalizations {
   /// **'compare, greater, less, bigger, smaller, more, fewer, inequality, signs'**
   String get tagCompare;
 
+  /// No description provided for @tagDots.
+  ///
+  /// In en, this message translates to:
+  /// **'dots, circles, double, half, twice, consecutive'**
+  String get tagDots;
+
   /// No description provided for @tagPlace.
   ///
   /// In en, this message translates to:
@@ -5972,6 +5978,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{cell} is bigger than each of {cells}, all in column {col}: they need different numbers smaller than it, so {cell} can\'t be {values}.'**
   String exSignsAboveCol(Object cell, Object cells, Object col, Object values);
+
+  /// No description provided for @dotsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get dotsName;
+
+  /// No description provided for @dotsTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'One apart, double, or no dot at all'**
+  String get dotsTagline;
+
+  /// No description provided for @dotsRules.
+  ///
+  /// In en, this message translates to:
+  /// **'• Fill the grid with the numbers 1 to N (N = grid size), each once in every row and column.\n• A hollow dot between two neighbouring cells: their numbers are one apart, like 3 and 4.\n• A filled dot: one number is double the other, like 3 and 6.\n• Every such pair has its dot, so NO DOT is a clue too: the two numbers are neither one apart nor double. Next to a 4 without a dot there is never a 2, 3, 5 or 8.\n• 1 and 2 are both one apart and double, so between them the dot can be of either kind.\n• A few numbers may be given.\n\nPick a number in the palette and tap cells to place it, or tap a cell first and then a number. The pencil button toggles small notes. Long-press / right-click clears a cell.'**
+  String get dotsRules;
+
+  /// No description provided for @tutDots1.
+  ///
+  /// In en, this message translates to:
+  /// **'Every row and column holds 1 to 4 once. A hollow dot between two cells means their numbers are one apart: next to a 3 it takes a 2 or a 4, never a 1. (Filled dots come next.) Fill the empty cells with 1 and 2.'**
+  String get tutDots1;
+
+  /// No description provided for @tutDots2.
+  ///
+  /// In en, this message translates to:
+  /// **'A filled dot means one number is double the other. Next to a 4 it takes a 2 (or an 8 on a big board), never a 3. A hollow dot next to the 4 takes the 3. Fill the empty cells with 2 and 3.'**
+  String get tutDots2;
+
+  /// No description provided for @tutDots3.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy to miss: no dot is a clue too! Every pair that is one apart or double has its dot, so cells without one are neither. Look at the empty cells next to a 1 with no dot between them: a 2 would need a dot, so it\'s 4. The dots you see can\'t settle this board, only the missing ones do.'**
+  String get tutDots3;
+
+  /// No description provided for @tutDots4.
+  ///
+  /// In en, this message translates to:
+  /// **'1 and 2 are one apart and also double, so the dot between them can be hollow or filled, and it doesn\'t tell you which is which. Let the other neighbours decide.'**
+  String get tutDots4;
+
+  /// No description provided for @tutDots5.
+  ///
+  /// In en, this message translates to:
+  /// **'Now a whole board. Start at the given numbers and check all four sides of each: which have a hollow dot, which a filled one, and which none? Filled dots are picky: on this board a 5 never has one. Note with the pencil what a cell can still hold.'**
+  String get tutDots5;
+
+  /// No description provided for @tutDotsS1.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for runs: three or more cells of one row or column joined by dots. Their numbers all differ, so two hollow dots in a row mean three numbers counting up or down, and the middle one is never 1 or N. Two filled dots make 1-2-4 or 2-4-8. Go through the ways to fill the run and cross off what none of them uses.'**
+  String get tutDotsS1;
+
+  /// No description provided for @tutDotsS2.
+  ///
+  /// In en, this message translates to:
+  /// **'Use missing dots even before a number is known. If a cell can only be 3 or 4 and there is no dot to its neighbour, the neighbour can\'t be 2, 3 or 4: each of them would need a dot, or repeat the number, next to both 3 and 4. And when two cells of a row can only hold the same two numbers, those two are theirs.'**
+  String get tutDotsS2;
+
+  /// No description provided for @tutDotsS3.
+  ///
+  /// In en, this message translates to:
+  /// **'The hardest boards need a guess you can disprove. Suppose a cell holds one of its last two or three numbers and follow the dots, and the missing dots, around it; if that runs into a contradiction, cross the number off.'**
+  String get tutDotsS3;
+
+  /// No description provided for @exDotsHollowOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{other} is {number}, and the dot between it and {cell} is hollow (one apart), so {cell} can\'t be {values}.'**
+  String exDotsHollowOne(Object cell, Object other, Object number, Object values);
+
+  /// No description provided for @exDotsHollowSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{other} can only be {numbers}, and the dot between it and {cell} is hollow (one apart), so {cell} can\'t be {values}.'**
+  String exDotsHollowSome(Object cell, Object other, Object numbers, Object values);
+
+  /// No description provided for @exDotsFilledOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{other} is {number}, and the dot between it and {cell} is filled (one is double the other), so {cell} can\'t be {values}.'**
+  String exDotsFilledOne(Object cell, Object other, Object number, Object values);
+
+  /// No description provided for @exDotsFilledSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{other} can only be {numbers}, and the dot between it and {cell} is filled (one is double the other), so {cell} can\'t be {values}.'**
+  String exDotsFilledSome(Object cell, Object other, Object numbers, Object values);
+
+  /// No description provided for @exDotsFilledAny.
+  ///
+  /// In en, this message translates to:
+  /// **'The dot between {cell} and {other} is filled, so one is double the other. {cell} can\'t be {values}: no number on this board is its double or half.'**
+  String exDotsFilledAny(Object cell, Object other, Object values);
+
+  /// No description provided for @exDotsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'{other} is {number}, and there is no dot between it and {cell}. Numbers one apart, double or half would need a dot, so {cell} can\'t be {values}.'**
+  String exDotsNone(Object cell, Object other, Object number, Object values);
+
+  /// No description provided for @exDotsBare.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no dot between {cell} and {other}, which can only be {numbers}. {cell} can\'t be {values}: next to each of those it would need a dot or be the same number.'**
+  String exDotsBare(Object cell, Object other, Object numbers, Object values);
+
+  /// No description provided for @exDotsRunRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{cells} are joined by dots in row {row}, and their numbers all differ. No way to fill them puts {values} in {cell}.'**
+  String exDotsRunRow(Object cell, Object cells, Object row, Object values);
+
+  /// No description provided for @exDotsRunCol.
+  ///
+  /// In en, this message translates to:
+  /// **'{cells} are joined by dots in column {col}, and their numbers all differ. No way to fill them puts {values} in {cell}.'**
+  String exDotsRunCol(Object cell, Object cells, Object col, Object values);
 
   /// No description provided for @soloName.
   ///

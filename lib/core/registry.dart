@@ -19,6 +19,7 @@ import '../puzzles/blend/blend_type.dart';
 import '../puzzles/basins/basins_type.dart';
 import '../puzzles/camp/camp_type.dart';
 import '../puzzles/domino/domino_type.dart';
+import '../puzzles/dots/dots_type.dart';
 import '../puzzles/fence/fence_type.dart';
 import '../puzzles/fleet/fleet_type.dart';
 import '../puzzles/formula/formula_type.dart';
@@ -80,6 +81,7 @@ const List<PuzzleType> puzzleTypes = [
   SkylineType(),
   CagesType(),
   SignsType(),
+  DotsType(),
   TotalsType(),
   BetweenType(),
   StraightsType(),
@@ -211,7 +213,7 @@ const List<PuzzleCategory> puzzleCategories = [
     accent: Color(0xFF6FA8FF),
     [
       PuzzleFamily('sudokus', [SudokuType(), PocketsType()]),
-      PuzzleFamily('latin', [SkylineType(), CagesType(), SignsType()]),
+      PuzzleFamily('latin', [SkylineType(), CagesType(), SignsType(), DotsType()]),
       PuzzleFamily('totals', [TotalsType()]),
       PuzzleFamily('between', [BetweenType()]),
       PuzzleFamily('straights', [StraightsType()]),

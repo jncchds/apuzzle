@@ -146,6 +146,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tagCompare => 'porównanie, porównać, większy, mniejszy, więcej, mniej, nierówność, znaki';
 
   @override
+  String get tagDots => 'kółka, kółko, podwójne, dwa razy, połowa, kolejne';
+
+  @override
   String get tagPlace => 'rozmieść obiekty';
 
   @override
@@ -4445,6 +4448,93 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String exSignsAboveCol(Object cell, Object cells, Object col, Object values) {
     return '$cell jest większe od każdego z $cells, wszystkich w kolumnie $col: potrzebują różnych liczb mniejszych od niego, więc w $cell nie może być $values.';
+  }
+
+  @override
+  String get dotsName => 'Guziki';
+
+  @override
+  String get dotsTagline => 'Różnica o jeden, dwa razy więcej albo brak kółka';
+
+  @override
+  String get dotsRules =>
+      '• Wypełnij siatkę liczbami od 1 do N (N = rozmiar siatki), każdą raz w każdym wierszu i kolumnie.\n• Puste kółko między dwoma sąsiednimi polami: ich liczby różnią się o jeden, jak 3 i 4.\n• Pełne kółko: jedna liczba jest dwa razy większa od drugiej, jak 3 i 6.\n• Każda taka para ma swoje kółko, więc BRAK KÓŁKA to też wskazówka: liczby nie różnią się o jeden i żadna nie jest dwa razy większa od drugiej. Obok 4 bez kółka nigdy nie ma 2, 3, 5 ani 8.\n• 1 i 2 spełniają oba warunki, więc między nimi może być dowolne z dwóch kółek.\n• Kilka liczb może być podanych.\n\nWybierz liczbę z palety i dotykaj pól, aby ją wpisać, albo najpierw dotknij pola, a potem liczby. Przycisk ołówka włącza małe notatki. Długie naciśnięcie / prawy przycisk czyści pole.';
+
+  @override
+  String get tutDots1 =>
+      'Każdy wiersz i kolumna zawiera 1–4 po razie. Puste kółko między dwoma polami oznacza, że ich liczby różnią się o jeden: obok 3 stoi wtedy 2 albo 4, nigdy 1. (Pełne kółka będą za chwilę.) Wypełnij puste pola liczbami 1 i 2.';
+
+  @override
+  String get tutDots2 =>
+      'Pełne kółko oznacza, że jedna liczba jest dwa razy większa od drugiej. Obok 4 stoi wtedy 2 (albo 8 na dużej planszy), nigdy 3. Puste kółko obok 4 oznacza tu 3. Wypełnij puste pola liczbami 2 i 3.';
+
+  @override
+  String get tutDots3 =>
+      'Łatwo to przeoczyć: brak kółka to też wskazówka! Każda para różniąca się o jeden lub dwukrotnie ma swoje kółko, więc bez niego nie zachodzi ani jedno, ani drugie. Znajdź puste pola obok 1 bez kółka pomiędzy: 2 wymagałoby kółka, więc jest tam 4. Widoczne kółka nie rozstrzygają tej planszy, robią to dopiero brakujące.';
+
+  @override
+  String get tutDots4 =>
+      '1 i 2 różnią się o jeden, a zarazem 2 jest dwa razy większe od 1, więc kółko między nimi może być puste albo pełne i nie mówi, gdzie jest która liczba. Niech rozstrzygną inni sąsiedzi.';
+
+  @override
+  String get tutDots5 =>
+      'Teraz cała plansza. Zacznij od podanych liczb i sprawdź wszystkie cztery boki każdej: gdzie jest kółko puste, gdzie pełne, a gdzie żadnego? Pełne kółka są wybredne: na tej planszy nigdy nie ma ich przy 5. Notuj ołówkiem, co jeszcze może być w polu.';
+
+  @override
+  String get tutDotsS1 =>
+      'Szukaj ciągów: trzech lub więcej pól jednego wiersza albo kolumny połączonych kółkami. Wszystkie ich liczby są różne, więc dwa puste kółka z rzędu to trzy liczby idące w górę albo w dół, a środkowa to nigdy 1 ani N. Dwa pełne dają 1-2-4 albo 2-4-8. Przejrzyj sposoby wypełnienia ciągu i skreśl to, czego nie ma w żadnym.';
+
+  @override
+  String get tutDotsS2 =>
+      'Brakujące kółka pomagają, zanim liczba jest znana. Jeśli w polu może być tylko 3 lub 4, a do sąsiada nie ma kółka, to u sąsiada nie może być 2, 3 ani 4: obok 3 i obok 4 każda z nich wymagałaby kółka albo powtarzałaby liczbę. A gdy dwa pola wiersza mogą zawierać tylko te same dwie liczby, te liczby są ich.';
+
+  @override
+  String get tutDotsS3 =>
+      'Najtrudniejsze plansze wymagają założenia, które da się obalić. Załóż, że w polu jest jedna z dwóch lub trzech ostatnich liczb, i idź za kółkami oraz ich brakiem dookoła; jeśli dojdziesz do sprzeczności, skreśl tę liczbę.';
+
+  @override
+  String exDotsHollowOne(Object cell, Object other, Object number, Object values) {
+    return 'W $other jest $number, a kółko między nim a $cell jest puste (różnica o jeden), więc w $cell nie może być $values.';
+  }
+
+  @override
+  String exDotsHollowSome(Object cell, Object other, Object numbers, Object values) {
+    return 'W $other może być tylko $numbers, a kółko między nim a $cell jest puste (różnica o jeden), więc w $cell nie może być $values.';
+  }
+
+  @override
+  String exDotsFilledOne(Object cell, Object other, Object number, Object values) {
+    return 'W $other jest $number, a kółko między nim a $cell jest pełne (jedna liczba dwa razy większa od drugiej), więc w $cell nie może być $values.';
+  }
+
+  @override
+  String exDotsFilledSome(Object cell, Object other, Object numbers, Object values) {
+    return 'W $other może być tylko $numbers, a kółko między nim a $cell jest pełne (jedna liczba dwa razy większa od drugiej), więc w $cell nie może być $values.';
+  }
+
+  @override
+  String exDotsFilledAny(Object cell, Object other, Object values) {
+    return 'Kółko między $cell a $other jest pełne, więc jedna liczba jest dwa razy większa od drugiej. W $cell nie może być $values: na tej planszy nie ma liczby dwa razy większej ani dwa razy mniejszej.';
+  }
+
+  @override
+  String exDotsNone(Object cell, Object other, Object number, Object values) {
+    return 'W $other jest $number, a między nim a $cell nie ma kółka. Liczby różniące się o jeden, dwa razy większe lub mniejsze wymagałyby kółka, więc w $cell nie może być $values.';
+  }
+
+  @override
+  String exDotsBare(Object cell, Object other, Object numbers, Object values) {
+    return 'Między $cell a $other nie ma kółka, a w $other może być tylko $numbers. W $cell nie może być $values: obok każdej z tych liczb potrzebne byłoby kółko albo liczba by się powtórzyła.';
+  }
+
+  @override
+  String exDotsRunRow(Object cell, Object cells, Object row, Object values) {
+    return '$cells są połączone kółkami w wierszu $row, a ich liczby są różne. Żaden sposób ich wypełnienia nie daje $values w $cell.';
+  }
+
+  @override
+  String exDotsRunCol(Object cell, Object cells, Object col, Object values) {
+    return '$cells są połączone kółkami w kolumnie $col, a ich liczby są różne. Żaden sposób ich wypełnienia nie daje $values w $cell.';
   }
 
   @override

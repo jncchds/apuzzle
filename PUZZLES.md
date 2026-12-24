@@ -4,7 +4,7 @@ Every game in APuzzle, grouped by the home screen's categories. Each one is show
 
 ## Numbers
 
-Sudoku and Pockets are one family on the home screen, Sudoku; Skyline, Cages and Signs are another, Latin squares.
+Sudoku and Pockets are one family on the home screen, Sudoku; Skyline, Cages, Signs and Buttons are another, Latin squares.
 
 | Dark | Light | Puzzle | Goal |
 |---|---|---|---|
@@ -13,6 +13,7 @@ Sudoku and Pockets are one family on the home screen, Sudoku; Skyline, Cages and
 | <img src="docs/screenshots/skyline_dark.png" width="90" alt="Skyline, dark theme"> | <img src="docs/screenshots/skyline_light.png" width="90" alt="Skyline, light theme"> | **Skyline** | Put a tower in every cell, each height once per row and column. The clues around the grid say how many towers can be seen from there; taller towers hide shorter ones behind them. Supports pencil marks. |
 | <img src="docs/screenshots/cages_dark.png" width="90" alt="Cages, dark theme"> | <img src="docs/screenshots/cages_light.png" width="90" alt="Cages, light theme"> | **Cages** | Fill the grid so every number appears once per row and column. The numbers in each outlined cage make the clue in its corner: added, multiplied, or, in a cage of two cells, subtracted or divided. Supports pencil marks. |
 | <img src="docs/screenshots/signs_dark.png" width="90" alt="Signs, dark theme"> | <img src="docs/screenshots/signs_light.png" width="90" alt="Signs, light theme"> | **Signs** | Fill the grid so every number appears once per row and column. A sign between two cells points at the smaller number. Supports pencil marks. |
+| <img src="docs/screenshots/dots_dark.png" width="90" alt="Buttons, dark theme"> | <img src="docs/screenshots/dots_light.png" width="90" alt="Buttons, light theme"> | **Buttons** | Fill the grid so every number appears once per row and column. A hollow dot joins two numbers that are one apart, a filled dot two where one is double the other, and every such pair has its dot, so no dot means neither. Supports pencil marks. |
 | <img src="docs/screenshots/totals_dark.png" width="90" alt="Totals, dark theme"> | <img src="docs/screenshots/totals_light.png" width="90" alt="Totals, light theme"> | **Totals** | A crossword of digits. Fill every empty cell with a digit from 1 to 9 so that each run of cells across or down adds up to the sum in the clue cell before it, with no digit twice in a run. Supports pencil marks. |
 | <img src="docs/screenshots/between_dark.png" width="90" alt="Brackets, dark theme"> | <img src="docs/screenshots/between_light.png" width="90" alt="Brackets, light theme"> | **Brackets** | Shade two cells in every row and column and fill the rest with the numbers 1 to N−2, each once per row and column. A number left of a row or above a column is the sum of the numbers between its two shaded cells (0 when they touch). Supports pencil marks. |
 | <img src="docs/screenshots/straights_dark.png" width="90" alt="Ladders, dark theme"> | <img src="docs/screenshots/straights_light.png" width="90" alt="Ladders, light theme"> | **Ladders** | Fill the empty cells with the numbers 1 to N, never the same number twice in a row or column. Walls split the rows and columns into runs, and every run holds consecutive numbers in any order (like 4, 2, 3). A number on a wall belongs to no run but still counts for its row and column. Supports pencil marks. |

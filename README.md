@@ -18,9 +18,9 @@ You choose the grid size and the difficulty.
 
 ## Puzzles
 
-69 games in four categories. See [PUZZLES.md](PUZZLES.md) for the rules of each, with screenshots in both themes.
+70 games in four categories. See [PUZZLES.md](PUZZLES.md) for the rules of each, with screenshots in both themes.
 
-- **Numbers:** Sudoku, Pockets, Skyline, Cages, Signs, Totals, Brackets, Ladders, Blocks, Echoes, Tally, Solo, Dominoes, Formula, Plots, Shikaku, Parcels
+- **Numbers:** Sudoku, Pockets, Skyline, Cages, Signs, Buttons, Totals, Brackets, Ladders, Blocks, Echoes, Tally, Solo, Dominoes, Formula, Plots, Shikaku, Parcels
 - **Logic grids:** Sun & Moon, Crowns, Stars, Pairs, Hues, Tetra, Campsite, Fleet, Basins, Mercury, Poles, Pebbles, Layers, Chambers, Lookout, Rampart, Islands, Lamps, Wedges, Slabs, Glades, Quarry, Orbits, Inlay, Mines
 - **Paths & loops:** Trail, Links, Waymarks, Labyrinth, Homeward, Blockade, Pipes, Channel, Atoms, Fence, Twigs, Pearls, Rails, Arrows
 - **Casual:** Mosaic, Blend, Pop, 2048, Nightfall, Glide, Snake, Junction, Turnabout, Glimpse, Vanish, Hopper, Rebound
@@ -104,7 +104,7 @@ lib/
     puzzle_type.dart      plug-in contract every puzzle implements
     value_grid.dart       base for "one value per cell" puzzles (input, palette, pencil marks, hints)
     lattice_loop.dart     shared loop solver for Fence, Pearls, Rails and Arrows
-    latin_square.dart     shared Latin-square candidates, rules, generator and explainer (Skyline, Cages, Signs)
+    latin_square.dart     shared Latin-square candidates, rules, generator and explainer (Skyline, Cages, Signs, Buttons)
     game_controller.dart  session: state history (undo/redo), timer, submit, hints, save/resume, stats
     generator_runner.dart runs generation off the UI thread
     daily.dart            daily challenges
