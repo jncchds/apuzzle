@@ -1,10 +1,11 @@
 # Release notes
 
-## 0.14.0 - 2026-12-26
-- New game: Buttons. Fill the grid with the numbers 1 to N, each once in every row and column; a hollow dot between two cells means their numbers are one apart, a filled dot that one is double the other, and where there is no dot, neither is true. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-27
-- New game: Moss. Shade some cells so that every number tells how many cells are shaded in the 3×3 block around it, its own cell included; numbers can sit on shaded cells too. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-27
-- New game: Grotto. Fill cells with rock so that every number sees exactly that many open cells along its row and column, itself included; the open cells stay in one piece, every rock reaches the edge of the board, and the outline moves in as you go. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-27
-- New game: Haunt. Put a ghost, a vampire or a zombie into every cell of a maze of mirrors so that each number at the edge sees that many monsters along its line of sight; vampires are only seen before the first mirror, ghosts only after it, zombies always. Tap a number to see its line of sight. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-27
+## 0.14.0 - 2026-12-25
+- New game: Buttons. Fill the grid with the numbers 1 to N, each once in every row and column; a hollow dot between two cells means their numbers are one apart, a filled dot that one is double the other, and where there is no dot, neither is true. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-26
+- New game: Moss. Shade some cells so that every number tells how many cells are shaded in the 3×3 block around it, its own cell included; numbers can sit on shaded cells too. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-26
+- New game: Grotto. Fill cells with rock so that every number sees exactly that many open cells along its row and column, itself included; the open cells stay in one piece, every rock reaches the edge of the board, and the outline moves in as you go. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-26
+- New game: Haunt. Put a ghost, a vampire or a zombie into every cell of a maze of mirrors so that each number at the edge sees that many monsters along its line of sight; vampires are only seen before the first mirror, ghosts only after it, zombies always. Tap a number to see its line of sight. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-26
+- Fixed: in Solo, Rampart, Lookout and Chambers, explain mode said the opposite when it worked out a cell by ruling out the other choice ("stays" for a cell that gets shaded, and the other way round). The move itself was right
 
 ## 0.13.1 - 2026-11-11
 - Tutorials and strategy lessons: "Show me" now explains before it moves. It tells the next step in words and highlights the cells it talks about; "Do it" then plays it. In a strategy lesson, a step that uses the lesson's trick comes first and is marked as such

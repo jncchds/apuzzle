@@ -45,7 +45,8 @@ class SoloExplainer extends BinaryGridExplainer<SoloPuzzle> {
       case ruleAssume:
         return ExplainLine((l) => keep ? l.exSoloSupposeKeep(at) : l.exSoloSupposeShade(at), me);
       case ruleRefuted:
-        return ExplainLine((l) => keep ? l.exSoloRefutedShade(at) : l.exSoloRefutedKeep(at), me);
+        // The value is the one ruled out.
+        return ExplainLine((l) => keep ? l.exSoloRefutedKeep(at) : l.exSoloRefutedShade(at), me);
     }
     final a = f.args;
     int digit(int i) => p.digits[i];

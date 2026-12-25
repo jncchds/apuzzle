@@ -57,7 +57,7 @@ class NinesType extends ValueGridType<NinesPuzzle> {
     _ => const GridSize.square(8),
   };
   @override
-  Day get dailySince => const Day(2026, 12, 27);
+  Day get dailySince => const Day(2026, 12, 26);
   @override
   double get minCellSize => 32;
 

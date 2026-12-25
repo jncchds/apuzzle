@@ -46,7 +46,8 @@ class RampartExplainer extends BinaryGridExplainer<RampartPuzzle> {
       case ruleAssume:
         return ExplainLine((l) => keep ? l.exSoloSupposeKeep(at) : l.exSoloSupposeShade(at), me);
       case ruleRefuted:
-        return ExplainLine((l) => keep ? l.exSoloRefutedShade(at) : l.exSoloRefutedKeep(at), me);
+        // The value is the one ruled out.
+        return ExplainLine((l) => keep ? l.exSoloRefutedKeep(at) : l.exSoloRefutedShade(at), me);
     }
     final a = f.args;
     final here = {...me, for (final i in f.premises) pos(i)};

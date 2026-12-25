@@ -57,7 +57,7 @@ class HauntType extends ValueGridType<HauntPuzzle> {
     _ => const GridSize.square(7),
   };
   @override
-  Day get dailySince => const Day(2026, 12, 27);
+  Day get dailySince => const Day(2026, 12, 26);
 
   @override
   List<ValueSpec> get values => [

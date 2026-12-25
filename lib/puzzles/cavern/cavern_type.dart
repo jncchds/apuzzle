@@ -63,7 +63,7 @@ class CavernType extends ValueGridType<CavernPuzzle> {
     _ => const GridSize.square(9),
   };
   @override
-  Day get dailySince => const Day(2026, 12, 27);
+  Day get dailySince => const Day(2026, 12, 26);
   @override
   double get minCellSize => 32;
 
