@@ -994,6 +994,24 @@ abstract class AppLocalizations {
   /// **'Lamp'**
   String get valueLamp;
 
+  /// No description provided for @valueGhost.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghost'**
+  String get valueGhost;
+
+  /// No description provided for @valueVampire.
+  ///
+  /// In en, this message translates to:
+  /// **'Vampire'**
+  String get valueVampire;
+
+  /// No description provided for @valueZombie.
+  ///
+  /// In en, this message translates to:
+  /// **'Zombie'**
+  String get valueZombie;
+
   /// No description provided for @colorBlue.
   ///
   /// In en, this message translates to:
@@ -9441,6 +9459,18 @@ abstract class AppLocalizations {
   /// **'triangle, triangles, wedge, wedges, rectangle, rectangles, diamond'**
   String get tagTriangle;
 
+  /// No description provided for @tagMirror.
+  ///
+  /// In en, this message translates to:
+  /// **'mirrors, reflection, light, laser'**
+  String get tagMirror;
+
+  /// No description provided for @tagMonsters.
+  ///
+  /// In en, this message translates to:
+  /// **'monsters, ghosts, vampires, zombies, spooky, Halloween'**
+  String get tagMonsters;
+
   /// No description provided for @wedgesName.
   ///
   /// In en, this message translates to:
@@ -10730,6 +10760,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'But then the rock at {a} can\'t reach the edge.'**
   String exCavernFailShut(Object a);
+
+  /// No description provided for @hauntName.
+  ///
+  /// In en, this message translates to:
+  /// **'Haunt'**
+  String get hauntName;
+
+  /// No description provided for @hauntTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the ghosts, vampires and zombies in a maze of mirrors'**
+  String get hauntTagline;
+
+  /// No description provided for @hauntRules.
+  ///
+  /// In en, this message translates to:
+  /// **'• Put a ghost, a vampire or a zombie into every cell without a mirror.\n• Each number at the edge looks into the grid along its row or column and round every mirror it meets. It counts the monsters it sees along this line of sight.\n• A vampire is only seen directly, before the first mirror. A ghost is only seen in a mirror, after at least one. A zombie is always seen.\n• When a line of sight passes a cell twice, its monster counts each time it is seen.\n• The numbers below the grid tell how many monsters of each kind there are.\n\nTap a number to see its line of sight: solid where it looks directly, dashed after a mirror. A long press pencils into every empty cell the monsters that the numbers still allow there, one number at a time.'**
+  String get hauntRules;
+
+  /// No description provided for @tutHaunt1.
+  ///
+  /// In en, this message translates to:
+  /// **'Every cell gets a ghost, a vampire or a zombie: tap a cell to go through them. A number at the edge counts the monsters it sees along its row or column. Looked at directly, vampires and zombies are seen, ghosts are not. The first column shows 0, so both of its cells hold ghosts. Below the grid you see how many monsters of each kind there are: no vampires here, so the rest are zombies.'**
+  String get tutHaunt1;
+
+  /// No description provided for @tutHaunt2.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirrors bend the view. After a mirror everything turns around: ghosts are seen, vampires are not. Zombies are always seen. Tap a number to see its line of sight: solid where it looks directly, dashed after a mirror. The highlighted cell is seen directly from the right and in the mirror from above, and both numbers are 1: only a zombie is seen both ways. Fill in the rest.'**
+  String get tutHaunt2;
+
+  /// No description provided for @tutHaunt3.
+  ///
+  /// In en, this message translates to:
+  /// **'Count with the totals below the grid. Once all monsters of a kind are placed, no other cell can hold one. And when only just enough cells are left for a kind, they all hold it. A total fades when it is met. Fill in the grid.'**
+  String get tutHaunt3;
+
+  /// No description provided for @tutHaunt4.
+  ///
+  /// In en, this message translates to:
+  /// **'Three mirrors in a square send a view back through the cell it came from. The highlighted cell is passed twice by the numbers above and left of it: first directly, then in the mirrors. A zombie there counts twice, a ghost or a vampire only once. Tap those numbers to see it, then fill in the grid.'**
+  String get tutHaunt4;
+
+  /// No description provided for @tutHaunt5.
+  ///
+  /// In en, this message translates to:
+  /// **'Now a real grid. Start with numbers that are 0 or as big as they can get. Pencil marks help: a long press notes the monsters each cell can still hold.'**
+  String get tutHaunt5;
+
+  /// No description provided for @tutHauntS1.
+  ///
+  /// In en, this message translates to:
+  /// **'The numbers at the two ends of a line of sight look at the same cells, but see them differently: a vampire before the first mirror counts at one end only, and so does a ghost. Cells between two mirrors are seen in a mirror from both ends. So don\'t stop at one number: go through the ways to fill the cells that meet both at once, and rule out every monster that fits none of them.'**
+  String get tutHauntS1;
+
+  /// No description provided for @tutHauntS2.
+  ///
+  /// In en, this message translates to:
+  /// **'A hard grid. When stuck, take a cell with two monsters left and suppose one of them. If a number then sees too many or too few monsters, or a total can\'t be met, it is the other one.'**
+  String get tutHauntS2;
+
+  /// No description provided for @exHauntMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{cell} can\'t be {value}: the {count} at {end} would see too many monsters.'**
+  String exHauntMany(Object cell, Object value, int count, Object end);
+
+  /// No description provided for @exHauntFew.
+  ///
+  /// In en, this message translates to:
+  /// **'{cell} can\'t be {value}: the {count} at {end} would see too few monsters.'**
+  String exHauntFew(Object cell, Object value, int count, Object end);
+
+  /// No description provided for @exHauntTotalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{There is no {value} on this grid.} other{All {value} are placed ({count}): no other cell holds one.}}'**
+  String exHauntTotalDone(Object value, int count);
+
+  /// No description provided for @exHauntTotalNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{cell} is {value}: only just enough cells are left for all {value} ({count}).'**
+  String exHauntTotalNeed(Object cell, Object value, int count);
+
+  /// No description provided for @exHauntLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{cell} is {value}: nothing else is left.'**
+  String exHauntLast(Object cell, Object value);
+
+  /// No description provided for @exHauntFill.
+  ///
+  /// In en, this message translates to:
+  /// **'{cell} can\'t be {value}: no way to fill this line of sight meets both the {count} at {end} and the {count2} at {end2} with it there.'**
+  String exHauntFill(Object cell, Object value, int count, Object end, int count2, Object end2);
+
+  /// No description provided for @exHauntFailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'But then nothing fits in {cell}.'**
+  String exHauntFailEmpty(Object cell);
+
+  /// No description provided for @exHauntFailMany.
+  ///
+  /// In en, this message translates to:
+  /// **'But then the {count} at {end} sees too many monsters.'**
+  String exHauntFailMany(int count, Object end);
+
+  /// No description provided for @exHauntFailFew.
+  ///
+  /// In en, this message translates to:
+  /// **'But then the {count} at {end} sees too few monsters.'**
+  String exHauntFailFew(int count, Object end);
+
+  /// No description provided for @exHauntFailTotalMany.
+  ///
+  /// In en, this message translates to:
+  /// **'But then there are too many {value} (there should be {count}).'**
+  String exHauntFailTotalMany(Object value, int count);
+
+  /// No description provided for @exHauntFailTotalFew.
+  ///
+  /// In en, this message translates to:
+  /// **'But then there are too few cells left for all {value} (there should be {count}).'**
+  String exHauntFailTotalFew(Object value, int count);
+
+  /// No description provided for @exHauntFailFill.
+  ///
+  /// In en, this message translates to:
+  /// **'But then the {count} at {end} and the {count2} at {end2} can\'t both be met.'**
+  String exHauntFailFill(int count, Object end, int count2, Object end2);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

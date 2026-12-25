@@ -542,6 +542,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get valueLamp => 'Lampe';
 
   @override
+  String get valueGhost => 'Geist';
+
+  @override
+  String get valueVampire => 'Vampir';
+
+  @override
+  String get valueZombie => 'Zombie';
+
+  @override
   String get colorBlue => 'Blau';
 
   @override
@@ -7407,6 +7416,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tagTriangle => 'Dreieck, Dreiecke, Keil, Keile, Rechteck, Rechtecke, Raute';
 
   @override
+  String get tagMirror => 'Spiegel, Spiegelung, Reflexion, Licht, Laser';
+
+  @override
+  String get tagMonsters => 'Monster, Geister, Gespenster, Vampire, Zombies, gruselig, Halloween';
+
+  @override
   String get wedgesName => 'Keile';
 
   @override
@@ -8502,5 +8517,109 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String exCavernFailShut(Object a) {
     return 'Aber dann erreicht der Fels in $a den Rand nicht.';
+  }
+
+  @override
+  String get hauntName => 'Spuk';
+
+  @override
+  String get hauntTagline => 'Finde die Geister, Vampire und Zombies im Spiegellabyrinth';
+
+  @override
+  String get hauntRules =>
+      '• Setze in jedes Feld ohne Spiegel einen Geist, einen Vampir oder einen Zombie.\n• Jede Zahl am Rand blickt entlang ihrer Zeile oder Spalte ins Gitter und biegt an jedem Spiegel ab. Sie zählt die Monster, die sie auf dem Weg sieht.\n• Ein Vampir ist nur direkt zu sehen, vor dem ersten Spiegel. Ein Geist ist nur im Spiegel zu sehen, nach mindestens einem. Ein Zombie ist immer zu sehen.\n• Führt ein Weg zweimal durch ein Feld, zählt sein Monster jedes Mal, wenn es zu sehen ist.\n• Die Zahlen unter dem Gitter sagen, wie viele Monster jeder Art es gibt.\n\nTippe auf eine Zahl, um ihren Weg zu sehen: durchgezogen, wo sie direkt hinblickt, gestrichelt nach einem Spiegel. Langes Drücken notiert in jedem leeren Feld die Monster, die die Zahlen dort noch zulassen, jede Zahl für sich.';
+
+  @override
+  String get tutHaunt1 =>
+      'In jedes Feld kommt ein Geist, ein Vampir oder ein Zombie: Tippe auf ein Feld, um sie durchzugehen. Eine Zahl am Rand zählt die Monster, die sie entlang ihrer Zeile oder Spalte sieht. Direkt sind Vampire und Zombies zu sehen, Geister nicht. An der ersten Spalte steht 0, also sind in beiden Feldern Geister. Unter dem Gitter steht, wie viele Monster jeder Art es gibt: Vampire gibt es hier keine, der Rest sind also Zombies.';
+
+  @override
+  String get tutHaunt2 =>
+      'Spiegel lenken den Blick um. Nach einem Spiegel ist alles umgekehrt: Geister sind zu sehen, Vampire nicht. Zombies sind immer zu sehen. Tippe auf eine Zahl, um ihren Weg zu sehen: durchgezogen, wo sie direkt hinblickt, gestrichelt nach einem Spiegel. Das markierte Feld ist von rechts direkt zu sehen und von oben im Spiegel, und beide Zahlen sind 1: Nur ein Zombie ist von beiden Seiten zu sehen. Fülle den Rest aus.';
+
+  @override
+  String get tutHaunt3 =>
+      'Zähle mit den Summen unter dem Gitter. Sind alle Monster einer Art gesetzt, kann in keinem anderen Feld eines davon sein. Und bleiben für eine Art gerade noch genug Felder, steht sie in jedem davon. Eine erfüllte Summe verblasst. Fülle das Gitter aus.';
+
+  @override
+  String get tutHaunt4 =>
+      'Drei Spiegel im Quadrat schicken den Blick zurück durch das Feld, aus dem er kam. Die Zahlen über dem markierten Feld und links davon blicken zweimal hindurch: erst direkt, dann über die Spiegel. Ein Zombie zählt dort doppelt, ein Geist oder ein Vampir nur einmal. Tippe auf diese Zahlen, um es zu sehen, und fülle dann das Gitter aus.';
+
+  @override
+  String get tutHaunt5 =>
+      'Jetzt ein echtes Gitter. Beginne mit den Nullen und mit Zahlen, die nicht größer sein könnten. Notizen helfen: Langes Drücken notiert, welche Monster in jedem Feld noch möglich sind.';
+
+  @override
+  String get tutHauntS1 =>
+      'Die Zahlen an beiden Enden eines Wegs blicken auf dieselben Felder, sehen sie aber anders: Ein Vampir vor dem ersten Spiegel zählt nur an einem Ende, ein Geist ebenso. Felder zwischen zwei Spiegeln sind von beiden Enden aus im Spiegel zu sehen. Bleib also nicht bei einer Zahl stehen: Geh die Möglichkeiten durch, die zu beiden zugleich passen, und schließe jedes Monster aus, das in keiner davon vorkommt.';
+
+  @override
+  String get tutHauntS2 =>
+      'Ein schweres Gitter. Wenn du nicht weiterkommst, nimm ein Feld, in dem noch zwei Monster möglich sind, und nimm eines davon an. Sieht dann eine Zahl zu viele oder zu wenige Monster oder geht eine Summe nicht auf, ist es das andere.';
+
+  @override
+  String exHauntMany(Object cell, Object value, int count, Object end) {
+    return 'In $cell kann kein $value sein: Die $count an $end sähe zu viele Monster.';
+  }
+
+  @override
+  String exHauntFew(Object cell, Object value, int count, Object end) {
+    return 'In $cell kann kein $value sein: Die $count an $end sähe zu wenige Monster.';
+  }
+
+  @override
+  String exHauntTotalDone(Object value, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $value sind gesetzt ($count): In keinem anderen Feld ist eines.',
+      zero: 'In diesem Gitter gibt es kein $value.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exHauntTotalNeed(Object cell, Object value, int count) {
+    return 'In $cell ist $value: Für alle $value bleiben gerade noch genug Felder ($count).';
+  }
+
+  @override
+  String exHauntLast(Object cell, Object value) {
+    return 'In $cell ist $value: Nichts anderes bleibt übrig.';
+  }
+
+  @override
+  String exHauntFill(Object cell, Object value, int count, Object end, int count2, Object end2) {
+    return 'In $cell kann kein $value sein: Damit passt keine Art, diese Linie zu füllen, zugleich zur $count an $end und zur $count2 an $end2.';
+  }
+
+  @override
+  String exHauntFailEmpty(Object cell) {
+    return 'Aber dann passt nichts in $cell.';
+  }
+
+  @override
+  String exHauntFailMany(int count, Object end) {
+    return 'Aber dann sieht die $count an $end zu viele Monster.';
+  }
+
+  @override
+  String exHauntFailFew(int count, Object end) {
+    return 'Aber dann sieht die $count an $end zu wenige Monster.';
+  }
+
+  @override
+  String exHauntFailTotalMany(Object value, int count) {
+    return 'Aber dann gibt es zu viele $value (es sollten $count sein).';
+  }
+
+  @override
+  String exHauntFailTotalFew(Object value, int count) {
+    return 'Aber dann bleiben zu wenige Felder für alle $value (es sollten $count sein).';
+  }
+
+  @override
+  String exHauntFailFill(int count, Object end, int count2, Object end2) {
+    return 'Aber dann können die $count an $end und die $count2 an $end2 nicht beide stimmen.';
   }
 }

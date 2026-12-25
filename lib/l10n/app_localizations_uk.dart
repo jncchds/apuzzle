@@ -549,6 +549,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get valueLamp => 'Лампа';
 
   @override
+  String get valueGhost => 'Привид';
+
+  @override
+  String get valueVampire => 'Вампір';
+
+  @override
+  String get valueZombie => 'Зомбі';
+
+  @override
   String get colorBlue => 'Синій';
 
   @override
@@ -7500,6 +7509,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tagTriangle => 'трикутник, трикутники, клин, клини, прямокутник, прямокутники, ромб';
 
   @override
+  String get tagMirror => 'дзеркала, відбиття, віддзеркалення, світло, лазер';
+
+  @override
+  String get tagMonsters => 'монстри, чудовиська, привиди, вампіри, зомбі, страшне, Гелловін';
+
+  @override
   String get wedgesName => 'Клини';
 
   @override
@@ -8622,5 +8637,109 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String exCavernFailShut(Object a) {
     return 'Але тоді скеля в $a не може дістатися краю.';
+  }
+
+  @override
+  String get hauntName => 'Привиди';
+
+  @override
+  String get hauntTagline => 'Знайдіть привидів, вампірів і зомбі в лабіринті дзеркал';
+
+  @override
+  String get hauntRules =>
+      '• Поставте привида, вампіра або зомбі в кожну клітинку без дзеркала.\n• Кожне число на краю дивиться вглиб поля вздовж свого рядка чи стовпця, повертаючи біля кожного дзеркала. Воно рахує монстрів, яких бачить на цьому шляху.\n• Вампіра видно лише напряму, до першого дзеркала. Привида видно лише в дзеркалі, після хоча б одного. Зомбі видно завжди.\n• Якщо шлях проходить клітинку двічі, її монстр рахується щоразу, коли його видно.\n• Числа під полем показують, скільки всього монстрів кожного виду.\n\nТоркніться числа, щоб побачити його шлях: суцільний там, де воно дивиться напряму, пунктирний після дзеркала. Довге натискання записує олівцем у кожну порожню клітинку монстрів, яких там ще допускають числа, кожне окремо.';
+
+  @override
+  String get tutHaunt1 =>
+      'У кожній клітинці буде привид, вампір або зомбі: торкайтеся клітинки, щоб перебирати їх. Число на краю рахує монстрів, яких бачить уздовж свого рядка чи стовпця. Напряму видно вампірів і зомбі, а привидів — ні. Біля першого стовпця стоїть 0, тож в обох його клітинках привиди. Під полем показано, скільки монстрів кожного виду: вампірів тут немає, тож решта — зомбі.';
+
+  @override
+  String get tutHaunt2 =>
+      'Дзеркала повертають погляд. Після дзеркала все навпаки: привидів видно, а вампірів — ні. Зомбі видно завжди. Торкніться числа, щоб побачити його шлях: суцільний там, де воно дивиться напряму, пунктирний після дзеркала. Виділену клітинку справа видно напряму, а згори — в дзеркалі, і обидва числа — 1: з обох боків видно лише зомбі. Заповніть решту.';
+
+  @override
+  String get tutHaunt3 =>
+      'Рахуйте за підсумками під полем. Коли всіх монстрів одного виду поставлено, в інших клітинках їх немає. А коли для виду лишилося рівно стільки клітинок, скільки треба, він стоїть у кожній із них. Виконаний підсумок тьмяніє. Заповніть поле.';
+
+  @override
+  String get tutHaunt4 =>
+      'Три дзеркала квадратом повертають погляд назад у клітинку, з якої він прийшов. Числа над виділеною клітинкою і ліворуч від неї проходять її двічі: спершу напряму, потім у дзеркалах. Зомбі там рахується двічі, а привид чи вампір — лише раз. Торкніться цих чисел, щоб це побачити, а тоді заповніть поле.';
+
+  @override
+  String get tutHaunt5 =>
+      'Тепер справжнє поле. Почніть із нулів і з чисел, які не можуть бути більшими. Допоможуть позначки олівцем: довге натискання записує, які монстри ще можуть бути в кожній клітинці.';
+
+  @override
+  String get tutHauntS1 =>
+      'Числа на двох кінцях шляху дивляться на ті самі клітинки, але бачать їх по-різному: вампір перед першим дзеркалом рахується лише з одного кінця, і привид там теж. Клітинки між двома дзеркалами з обох кінців видно в дзеркалі. Тож не зупиняйтеся на одному числі: переберіть способи заповнити клітинки, які підходять обом одразу, і відкиньте кожного монстра, що не трапляється в жодному з них.';
+
+  @override
+  String get tutHauntS2 =>
+      'Складне поле. Коли застрягнете, візьміть клітинку, де лишилося два монстри, і припустіть одного з них. Якщо тоді якесь число бачить забагато чи замало монстрів або підсумок не сходиться, там інший.';
+
+  @override
+  String exHauntMany(Object cell, Object value, int count, Object end) {
+    return 'У $cell не може бути $value: число $count біля $end бачило б забагато монстрів.';
+  }
+
+  @override
+  String exHauntFew(Object cell, Object value, int count, Object end) {
+    return 'У $cell не може бути $value: число $count біля $end бачило б замало монстрів.';
+  }
+
+  @override
+  String exHauntTotalDone(Object value, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Усіх $value уже поставлено ($count): в інших клітинках їх немає.',
+      zero: 'На цьому полі немає жодного $value.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exHauntTotalNeed(Object cell, Object value, int count) {
+    return 'У $cell стоїть $value: клітинок для всіх $value лишилося рівно стільки, скільки треба ($count).';
+  }
+
+  @override
+  String exHauntLast(Object cell, Object value) {
+    return 'У $cell стоїть $value: нічого іншого не лишилося.';
+  }
+
+  @override
+  String exHauntFill(Object cell, Object value, int count, Object end, int count2, Object end2) {
+    return 'У $cell не може бути $value: з ним жоден спосіб заповнити цю лінію не підходить одразу числу $count біля $end і числу $count2 біля $end2.';
+  }
+
+  @override
+  String exHauntFailEmpty(Object cell) {
+    return 'Але тоді в $cell нічого не підходить.';
+  }
+
+  @override
+  String exHauntFailMany(int count, Object end) {
+    return 'Але тоді число $count біля $end бачить забагато монстрів.';
+  }
+
+  @override
+  String exHauntFailFew(int count, Object end) {
+    return 'Але тоді число $count біля $end бачить замало монстрів.';
+  }
+
+  @override
+  String exHauntFailTotalMany(Object value, int count) {
+    return 'Але тоді забагато $value (має бути $count).';
+  }
+
+  @override
+  String exHauntFailTotalFew(Object value, int count) {
+    return 'Але тоді для всіх $value не вистачає клітинок (має бути $count).';
+  }
+
+  @override
+  String exHauntFailFill(int count, Object end, int count2, Object end2) {
+    return 'Але тоді число $count біля $end і число $count2 біля $end2 не можуть справдитися разом.';
   }
 }

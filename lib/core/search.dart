@@ -35,6 +35,8 @@ enum GameTag {
   switches,
   diagonal,
   triangle,
+  mirror,
+  monsters,
 }
 
 String tagLabel(AppLocalizations l, GameTag tag) => switch (tag) {
@@ -68,6 +70,8 @@ String tagLabel(AppLocalizations l, GameTag tag) => switch (tag) {
   GameTag.switches => l.tagSwitch,
   GameTag.diagonal => l.tagDiagonal,
   GameTag.triangle => l.tagTriangle,
+  GameTag.mirror => l.tagMirror,
+  GameTag.monsters => l.tagMonsters,
 };
 
 /// Tags of every type, by id.
@@ -131,6 +135,7 @@ const Map<String, List<GameTag>> gameTags = {
   'chambers': [GameTag.shade, GameTag.regions],
   'lookout': [GameTag.shade, GameTag.sight],
   'cavern': [GameTag.shade, GameTag.sight, GameTag.loop, GameTag.connect],
+  'haunt': [GameTag.place, GameTag.sight, GameTag.mirror, GameTag.monsters],
   'rampart': [GameTag.shade, GameTag.numbers, GameTag.connect],
   'islands': [GameTag.shade],
   'lamps': [GameTag.place],
@@ -276,6 +281,18 @@ const Map<String, List<String>> gameAliases = {
     'Jaskinia',
     'Zagroda',
     'Höhle',
+  ],
+  'haunt': [
+    'Undead',
+    'Haunted',
+    'Haunted Mirror Maze',
+    'Mirror Maze',
+    'Monster Mash',
+    'Нежить',
+    'Нечисть',
+    'Nieumarli',
+    'Untote',
+    'Spukhaus',
   ],
   'rampart': ['Tapa', 'Тапа'],
   'chambers': ['Heyawake', 'Heya-wake', 'Heya wake', 'Room division', 'Хеяваке', 'Хэявакэ'],

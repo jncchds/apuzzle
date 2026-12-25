@@ -549,6 +549,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get valueLamp => 'Lampa';
 
   @override
+  String get valueGhost => 'Duch';
+
+  @override
+  String get valueVampire => 'Wampir';
+
+  @override
+  String get valueZombie => 'Zombie';
+
+  @override
   String get colorBlue => 'Niebieski';
 
   @override
@@ -7470,6 +7479,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tagTriangle => 'trójkąt, trójkąty, klin, kliny, prostokąt, prostokąty, romb';
 
   @override
+  String get tagMirror => 'lustra, lusterka, odbicie, światło, laser';
+
+  @override
+  String get tagMonsters => 'potwory, duchy, wampiry, zombie, straszne, Halloween';
+
+  @override
   String get wedgesName => 'Kliny';
 
   @override
@@ -8599,5 +8614,109 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String exCavernFailShut(Object a) {
     return 'Ale wtedy skała w $a nie może sięgnąć krawędzi.';
+  }
+
+  @override
+  String get hauntName => 'Strachy';
+
+  @override
+  String get hauntTagline => 'Znajdź duchy, wampiry i zombie w labiryncie luster';
+
+  @override
+  String get hauntRules =>
+      '• Wstaw ducha, wampira lub zombie w każde pole bez lustra.\n• Każda liczba na krawędzi patrzy w głąb planszy wzdłuż swojego wiersza lub kolumny, skręcając przy każdym lustrze. Liczy potwory, które widzi po drodze.\n• Wampira widać tylko wprost, przed pierwszym lustrem. Ducha widać tylko w lustrze, po co najmniej jednym. Zombie widać zawsze.\n• Jeśli droga mija pole dwa razy, jego potwór liczy się za każdym razem, gdy go widać.\n• Liczby pod planszą mówią, ile jest potworów każdego rodzaju.\n\nDotknij liczby, aby zobaczyć jej drogę: ciągłą tam, gdzie patrzy wprost, przerywaną za lustrem. Długie przytrzymanie wpisuje ołówkiem w każde puste pole potwory, na które pozwalają tam jeszcze liczby, każda z osobna.';
+
+  @override
+  String get tutHaunt1 =>
+      'W każdym polu będzie duch, wampir albo zombie: dotykaj pola, aby je zmieniać. Liczba na krawędzi liczy potwory, które widzi wzdłuż swojego wiersza lub kolumny. Wprost widać wampiry i zombie, a duchów nie. Przy pierwszej kolumnie stoi 0, więc w obu jej polach są duchy. Pod planszą widać, ile jest potworów każdego rodzaju: wampirów tu nie ma, więc reszta to zombie.';
+
+  @override
+  String get tutHaunt2 =>
+      'Lustra zaginają widok. Za lustrem wszystko się odwraca: duchy widać, a wampirów nie. Zombie widać zawsze. Dotknij liczby, aby zobaczyć jej drogę: ciągłą tam, gdzie patrzy wprost, przerywaną za lustrem. Wyróżnione pole widać z prawej wprost, a z góry w lustrze, i obie liczby to 1: z obu stron widać tylko zombie. Wypełnij resztę.';
+
+  @override
+  String get tutHaunt3 =>
+      'Licz według sum pod planszą. Gdy wszystkie potwory jednego rodzaju są już wstawione, nie ma ich w żadnym innym polu. A gdy dla jakiegoś rodzaju zostało dokładnie tyle pól, ile trzeba, jest on w każdym z nich. Spełniona suma blednie. Wypełnij planszę.';
+
+  @override
+  String get tutHaunt4 =>
+      'Trzy lustra w kwadracie odsyłają widok z powrotem przez pole, z którego przyszedł. Liczby nad wyróżnionym polem i na lewo od niego mijają je dwa razy: najpierw wprost, potem w lustrach. Zombie liczy się tam dwa razy, a duch lub wampir tylko raz. Dotknij tych liczb, aby to zobaczyć, a potem wypełnij planszę.';
+
+  @override
+  String get tutHaunt5 =>
+      'Teraz prawdziwa plansza. Zacznij od zer i od liczb, które nie mogą być już większe. Pomogą notatki ołówkiem: długie przytrzymanie zapisuje, jakie potwory mogą jeszcze być w każdym polu.';
+
+  @override
+  String get tutHauntS1 =>
+      'Liczby na obu końcach drogi patrzą na te same pola, ale widzą je inaczej: wampir przed pierwszym lustrem liczy się tylko z jednego końca, i duch też. Pola między dwoma lustrami widać z obu końców w lustrze. Nie poprzestawaj więc na jednej liczbie: przejrzyj sposoby wypełnienia pól, które pasują do obu naraz, i wyklucz każdego potwora, który nie pasuje w żadnym z nich.';
+
+  @override
+  String get tutHauntS2 =>
+      'Trudna plansza. Gdy utkniesz, weź pole, w którym zostały dwa potwory, i załóż jednego z nich. Jeśli jakaś liczba widzi wtedy za dużo lub za mało potworów albo suma się nie zgadza, jest tam ten drugi.';
+
+  @override
+  String exHauntMany(Object cell, Object value, int count, Object end) {
+    return 'W $cell nie może być $value: liczba $count przy $end widziałaby za dużo potworów.';
+  }
+
+  @override
+  String exHauntFew(Object cell, Object value, int count, Object end) {
+    return 'W $cell nie może być $value: liczba $count przy $end widziałaby za mało potworów.';
+  }
+
+  @override
+  String exHauntTotalDone(Object value, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wszystkie $value są już wstawione ($count): w innych polach ich nie ma.',
+      zero: 'Na tej planszy nie ma żadnego $value.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exHauntTotalNeed(Object cell, Object value, int count) {
+    return 'W $cell jest $value: pól dla wszystkich $value zostało dokładnie tyle, ile trzeba ($count).';
+  }
+
+  @override
+  String exHauntLast(Object cell, Object value) {
+    return 'W $cell jest $value: nic innego nie zostało.';
+  }
+
+  @override
+  String exHauntFill(Object cell, Object value, int count, Object end, int count2, Object end2) {
+    return 'W $cell nie może być $value: żaden sposób wypełnienia tej linii nie pasuje wtedy naraz do liczby $count przy $end i liczby $count2 przy $end2.';
+  }
+
+  @override
+  String exHauntFailEmpty(Object cell) {
+    return 'Ale wtedy nic nie pasuje do $cell.';
+  }
+
+  @override
+  String exHauntFailMany(int count, Object end) {
+    return 'Ale wtedy liczba $count przy $end widzi za dużo potworów.';
+  }
+
+  @override
+  String exHauntFailFew(int count, Object end) {
+    return 'Ale wtedy liczba $count przy $end widzi za mało potworów.';
+  }
+
+  @override
+  String exHauntFailTotalMany(Object value, int count) {
+    return 'Ale wtedy jest za dużo $value (powinno być $count).';
+  }
+
+  @override
+  String exHauntFailTotalFew(Object value, int count) {
+    return 'Ale wtedy brakuje pól dla wszystkich $value (powinno być $count).';
+  }
+
+  @override
+  String exHauntFailFill(int count, Object end, int count2, Object end2) {
+    return 'Ale wtedy liczba $count przy $end i liczba $count2 przy $end2 nie mogą zgadzać się naraz.';
   }
 }

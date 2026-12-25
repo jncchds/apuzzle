@@ -62,6 +62,7 @@ void main() {
     expect(alt('fill-a-pix'), ['nines']);
     expect(alt('corral'), ['cavern']);
     expect(alt('cave'), ['cavern']);
+    expect(alt('undead'), ['haunt']);
     expect(alt('doppelblock'), ['between']);
     expect(alt('str8ts'), ['straights']);
     expect(alt('yajilin'), ['arrows']);

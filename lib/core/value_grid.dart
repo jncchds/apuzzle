@@ -231,6 +231,10 @@ abstract class ValueGridType<P extends ValueGridPuzzle> extends PuzzleType<P, Va
   /// Decorations drawn below the cells.
   List<Widget> buildUnderlay(BuildContext context, P puzzle, BoardMetrics m) => const [];
 
+  /// Widgets above everything that can be tapped (edge clues that show what
+  /// they look at). Give them keys: they keep their own state.
+  List<Widget> buildFront(BuildContext context, P puzzle, ValueGrid state, BoardMetrics m) => const [];
+
   double get gapRatio => 0.08;
 
   /// Section size (e.g. Sudoku boxes) as (rows, cols); (0, 0) for none.
@@ -309,6 +313,7 @@ abstract class ValueGridType<P extends ValueGridPuzzle> extends PuzzleType<P, Va
       onDragEnd: () => _strokes[ctrl] = null,
       overlayBuilder: (context, m) => buildOverlayIn(context, p, s, m),
       underlayBuilder: (context, m) => buildUnderlay(context, p, m),
+      frontBuilder: (context, m) => buildFront(context, p, s, m),
       cellBuilder: (context, pos, m) {
         if (cellHidden(p, pos)) return const SizedBox.shrink();
         final cell = s.at(pos);

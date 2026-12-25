@@ -23,6 +23,8 @@ import 'package:apuzzle/l10n/l10n.dart';
 import 'package:apuzzle/core/value_grid.dart';
 import 'package:apuzzle/puzzles/cages/cages_model.dart';
 import 'package:apuzzle/puzzles/formula/formula_model.dart';
+import 'package:apuzzle/puzzles/haunt/haunt_model.dart';
+import 'package:apuzzle/puzzles/haunt/haunt_type.dart';
 import 'package:apuzzle/puzzles/hues/hues_generator.dart';
 import 'package:apuzzle/puzzles/hues/hues_model.dart';
 import 'package:apuzzle/puzzles/pop/pop_model.dart';
@@ -161,6 +163,9 @@ void main() {
           }
           state = grid;
         }
+
+        // The long press's pencil marks on Haunt.
+        if (puzzle is HauntPuzzle && state is ValueGrid) state = const HauntType().markForbidden(puzzle, state);
 
         final key = GlobalKey();
         await tester.pumpWidget(

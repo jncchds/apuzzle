@@ -126,6 +126,7 @@ class CellGridBoard extends StatelessWidget {
     this.onLongPress,
     this.overlayBuilder,
     this.underlayBuilder,
+    this.frontBuilder,
     this.win,
     this.onDragStart,
     this.onDragUpdate,
@@ -163,6 +164,9 @@ class CellGridBoard extends StatelessWidget {
 
   /// Drawn below cells (region backgrounds...).
   final List<Widget> Function(BuildContext context, BoardMetrics m)? underlayBuilder;
+
+  /// Drawn above everything and open to taps (edge clues to pick).
+  final List<Widget> Function(BuildContext context, BoardMetrics m)? frontBuilder;
   final Animation<double>? win;
   final double gapRatio;
   final int sectionRows;
@@ -246,6 +250,7 @@ class CellGridBoard extends StatelessWidget {
             ),
           );
         }
+        if (frontBuilder != null) children.addAll(frontBuilder!(context, m));
         Widget board = SizedBox(
           width: m.outerWidth,
           height: m.outerHeight,
