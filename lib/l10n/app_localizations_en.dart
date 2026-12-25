@@ -8301,4 +8301,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String exRipplesAlone(Object cell) {
     return '$cell must be 1: its region is just this one cell.';
   }
+
+  @override
+  String get ninesName => 'Moss';
+
+  @override
+  String get ninesTagline => 'Shade the cells so each number counts the shaded ones around it';
+
+  @override
+  String get ninesRules =>
+      '• Shade some cells.\n• A number tells how many cells are shaded in the 3×3 block around it, its own cell included: up to nine, up to six at an edge and up to four in a corner.\n• Cells with numbers may be shaded too. A number says nothing special about its own cell, it just counts it like the others.\n\nTap a cell to cycle: shaded → dot (your \"this one stays unshaded\" note) → empty. Right-click cycles back. A long press on a number finishes its block once it is clear: it dots the rest when the number has all its shaded cells, and shades the rest when it needs every one. Dots are optional: the puzzle is done once the right cells are shaded.';
+
+  @override
+  String get tutNines1 =>
+      'Each number counts the shaded cells in the 3×3 block around it, its own cell included. In a corner that block has only four cells, so the 4 needs all of them. Shade them, numbers and all, and check the other corners: each of them then has its count, so nothing else is shaded.';
+
+  @override
+  String get tutNines2 =>
+      'A 0 has no shaded cells around it, and its own cell isn\'t shaded either. Tap a cell twice to dot it, your note that it stays unshaded. That leaves the 5 in the middle just five cells, so it needs all of them.';
+
+  @override
+  String get tutNines3 =>
+      'At an edge a block has six cells, so the 6 needs them all. Then both 2s already have their shaded cells, and the rest of their blocks stays unshaded. A long press on a number finishes a block like that for you: try it on the 6 and then on the 2s.';
+
+  @override
+  String get tutNines4 =>
+      'Now a real board. Start with big numbers at the edges and in the corners, with 9s and 0s, then look at the numbers next to the cells you\'ve settled.';
+
+  @override
+  String get tutNinesS1 =>
+      'Compare two numbers whose blocks overlap. The whole block of the 1 on the left lies inside the block of the 4 in the middle. The 1 allows one shaded cell there, so the 4 finds its other three in the right column, the only cells it doesn\'t share. Shade that column and finish the board.';
+
+  @override
+  String get tutNinesS2 =>
+      'Comparing works both ways. If a number needs more than its neighbour allows in the shared cells, the difference goes to the cells only it counts; when it is as big as that group, shade the whole group. And if the neighbour already puts all the number needs into the shared cells, the cells only the number counts stay unshaded.';
+
+  @override
+  String get tutNinesS3 =>
+      'A hard board. When comparing numbers gets you no further, suppose a cell is shaded and follow on: if some number then gets too many shaded cells or can\'t get enough, that cell stays unshaded. It works the other way round too.';
+
+  @override
+  String exNinesFull(Object cell, Object clue, int count) {
+    return '$cell is shaded: the $count at $clue needs every cell still open in its block.';
+  }
+
+  @override
+  String exNinesDone(Object cell, Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$cell stays: the $count at $clue already has its $count shaded cells.',
+      one: '$cell stays: the 1 at $clue already has its shaded cell.',
+      zero: '$cell stays: the 0 at $clue has no shaded cells in its block.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exNinesPairShade(Object cell, Object clue, int count, Object other, int count2, int need, int most) {
+    return '$cell is shaded: the $count at $clue still needs $need, and the $count2 at $other allows at most $most in the cells they share. So the $count needs all the open cells they don\'t share.';
+  }
+
+  @override
+  String exNinesPairKeep(Object cell, Object clue, int count, Object other, int count2, int least) {
+    return '$cell stays: the $count2 at $other needs at least $least more in the cells it shares with the $count at $clue, and the $count needs no more than that. So the open cells they don\'t share stay.';
+  }
+
+  @override
+  String exNinesFailMany(Object clue, int count) {
+    return 'But then the $count at $clue has more than $count shaded cells in its block.';
+  }
+
+  @override
+  String exNinesFailFew(Object clue, int count) {
+    return 'But then the $count at $clue can\'t get $count shaded cells any more.';
+  }
+
+  @override
+  String exNinesFailPair(Object clue, int count, Object other, int count2) {
+    return 'But then the $count at $clue and the $count2 at $other can\'t both be right: the cells they share would need more shaded cells for one than the other allows.';
+  }
 }

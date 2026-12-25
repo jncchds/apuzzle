@@ -1747,5 +1747,22 @@
   "exRipplesPair": "{a} und {b} teilen sich {v1} und {v2}, also kann kein anderes Feld ihres Bereichs sie haben.",
   "exRipplesFailEmpty": "Dann bliebe für {cell} aber keine Zahl übrig.",
   "exRipplesFailNoPlace": "Dann hätte der Bereich bei {region} aber keinen Platz mehr für {value}.",
-  "exRipplesAlone": "In {cell} muss 1 stehen: sein Bereich besteht nur aus diesem Feld."
+  "exRipplesAlone": "In {cell} muss 1 stehen: sein Bereich besteht nur aus diesem Feld.",
+  "ninesName": "Moos",
+  "ninesTagline": "Schwärze Felder, sodass jede Zahl die geschwärzten um sich herum zählt",
+  "ninesRules": "• Schwärze einige Felder.\n• Eine Zahl sagt, wie viele Felder im 3×3-Block um sie herum geschwärzt sind, ihr eigenes Feld mitgezählt: bis zu neun, am Rand bis zu sechs und in der Ecke bis zu vier.\n• Auch Felder mit Zahlen dürfen geschwärzt sein. Über ihr eigenes Feld sagt eine Zahl nichts Besonderes, sie zählt es einfach mit.\n\nTippe auf ein Feld zum Durchschalten: geschwärzt → Punkt (deine Notiz „dieses bleibt frei“) → leer. Rechtsklick schaltet zurück. Langes Drücken auf eine Zahl füllt ihren Block zu Ende, sobald er klar ist: Es setzt Punkte in den Rest, wenn die Zahl alle ihre geschwärzten Felder hat, und schwärzt den Rest, wenn sie jedes davon braucht. Punkte sind freiwillig: Das Rätsel ist gelöst, sobald die richtigen Felder geschwärzt sind.",
+  "tutNines1": "Jede Zahl zählt die geschwärzten Felder im 3×3-Block um sich herum, ihr eigenes Feld mitgezählt. In einer Ecke hat dieser Block nur vier Felder, also braucht die 4 sie alle. Schwärze sie, auch das mit der Zahl, und prüfe die anderen Ecken: Jede hat dann schon ihre Anzahl, also ist sonst nichts geschwärzt.",
+  "tutNines2": "Um eine 0 herum ist nichts geschwärzt, und ihr eigenes Feld auch nicht. Tippe ein Feld zweimal an, um einen Punkt zu setzen: deine Notiz, dass es frei bleibt. Damit bleiben der 5 in der Mitte genau fünf Felder, also braucht sie alle.",
+  "tutNines3": "Am Rand hat ein Block sechs Felder, also braucht die 6 sie alle. Dann haben beide 2en schon ihre geschwärzten Felder, und der Rest ihrer Blöcke bleibt frei. Langes Drücken auf eine Zahl füllt so einen Block für dich zu Ende: Probiere es bei der 6 und dann bei den 2en.",
+  "tutNines4": "Jetzt ein echtes Rätsel. Beginne mit großen Zahlen am Rand und in den Ecken sowie mit 9 und 0, und sieh dir dann die Zahlen neben den Feldern an, die schon feststehen.",
+  "tutNinesS1": "Vergleiche zwei Zahlen, deren Blöcke sich überlappen. Der ganze Block der 1 links liegt im Block der 4 in der Mitte. Die 1 erlaubt dort ein geschwärztes Feld, also findet die 4 ihre übrigen drei in der rechten Spalte: Nur diese Felder teilen sie nicht. Schwärze die Spalte und löse das Rätsel zu Ende.",
+  "tutNinesS2": "Vergleichen geht in beide Richtungen. Braucht eine Zahl mehr, als ihre Nachbarin in den gemeinsamen Feldern erlaubt, fällt der Unterschied auf die Felder, die nur sie zählt; ist er so groß wie deren Anzahl, schwärze sie alle. Und bringt die Nachbarin schon alles, was die Zahl braucht, in den gemeinsamen Feldern unter, bleiben die Felder frei, die nur die Zahl zählt.",
+  "tutNinesS3": "Ein schweres Rätsel. Wenn das Vergleichen nicht mehr weiterhilft, nimm an, ein Feld sei geschwärzt, und verfolge die Folgen: Bekommt dann eine Zahl zu viele geschwärzte Felder oder nicht mehr genug, bleibt das Feld frei. Umgekehrt geht es genauso.",
+  "exNinesFull": "{cell} ist geschwärzt: Die {count} in {clue} braucht jedes noch offene Feld ihres Blocks.",
+  "exNinesDone": "{count, plural, =0{{cell} bleibt: Im Block der 0 in {clue} ist kein Feld geschwärzt.} =1{{cell} bleibt: Die 1 in {clue} hat ihr geschwärztes Feld schon.} other{{cell} bleibt: Die {count} in {clue} hat ihre {count} geschwärzten Felder schon.}}",
+  "exNinesPairShade": "{cell} ist geschwärzt: Der {count} in {clue} fehlen noch {need}, und die {count2} in {other} erlaubt in den gemeinsamen Feldern höchstens {most}. Also braucht die {count} alle offenen Felder, die sie nicht teilen.",
+  "exNinesPairKeep": "{cell} bleibt: Die {count2} in {other} braucht in den Feldern, die sie mit der {count} in {clue} teilt, noch mindestens {least}, und mehr braucht die {count} nicht. Also bleiben die offenen Felder, die sie nicht teilen.",
+  "exNinesFailMany": "Aber dann hat die {count} in {clue} mehr als {count} geschwärzte Felder in ihrem Block.",
+  "exNinesFailFew": "Aber dann kommt die {count} in {clue} nicht mehr auf {count} geschwärzte Felder.",
+  "exNinesFailPair": "Aber dann können die {count} in {clue} und die {count2} in {other} nicht beide stimmen: Die eine braucht in den gemeinsamen Feldern mehr geschwärzte, als die andere erlaubt."
 }

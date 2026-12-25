@@ -2,6 +2,7 @@
 
 ## 0.14.0 - 2026-12-26
 - New game: Buttons. Fill the grid with the numbers 1 to N, each once in every row and column; a hollow dot between two cells means their numbers are one apart, a filled dot that one is double the other, and where there is no dot, neither is true. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-27
+- New game: Moss. Shade some cells so that every number tells how many cells are shaded in the 3×3 block around it, its own cell included; numbers can sit on shaded cells too. With a tutorial, strategy lessons and explain mode, and in the daily challenges from 2026-12-27
 
 ## 0.13.1 - 2026-11-11
 - Tutorials and strategy lessons: "Show me" now explains before it moves. It tells the next step in words and highlights the cells it talks about; "Do it" then plays it. In a strategy lesson, a step that uses the lesson's trick comes first and is marked as such

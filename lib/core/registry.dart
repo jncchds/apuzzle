@@ -42,6 +42,7 @@ import '../puzzles/merge/merge_type.dart';
 import '../puzzles/mines/mines_type.dart';
 import '../puzzles/mosaic/mosaic_type.dart';
 import '../puzzles/nightfall/nightfall_type.dart';
+import '../puzzles/nines/nines_type.dart';
 import '../puzzles/orbits/orbits_type.dart';
 import '../puzzles/pebbles/pebbles_type.dart';
 import '../puzzles/pairs/pairs_type.dart';
@@ -95,6 +96,7 @@ const List<PuzzleType> puzzleTypes = [
   FormulaType(),
   PairsType(),
   HuesType(),
+  NinesType(),
   MosaicType(),
   BlendType(),
   PopType(),
@@ -237,6 +239,7 @@ const List<PuzzleCategory> puzzleCategories = [
       PuzzleFamily('crowns', [KingsType(), StarsType()]),
       PuzzleFamily('pairs', [PairsType()]),
       PuzzleFamily('hues', [HuesType()]),
+      PuzzleFamily('nines', [NinesType()]),
       PuzzleFamily('lits', [LitsType()]),
       PuzzleFamily('camp', [CampType()]),
       PuzzleFamily('fleet', [FleetType()]),

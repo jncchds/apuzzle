@@ -92,6 +92,7 @@ const Map<String, List<GameTag>> gameTags = {
   'formula': [GameTag.sums, GameTag.guess],
   'pairs': [GameTag.shade, GameTag.regions],
   'hues': [GameTag.colors, GameTag.shade],
+  'nines': [GameTag.shade, GameTag.numbers],
   'mosaic': [GameTag.colors],
   'blend': [GameTag.colors],
   'pop': [GameTag.colors],
@@ -274,6 +275,8 @@ const Map<String, List<String>> gameAliases = {
   'slabs': ['Choco Banana', 'Chocobanana', 'Choco-Banana', 'Чоко-банан', 'Чокобанан'],
   'glades': ['Mochikoro', 'Mochi-Koro', 'Мочікоро', 'Мотикоро'],
   'quarry': ['Statue Park', 'Statuepark', 'Парк статуй'],
+  // Also called Mosaic, which is one of our own names.
+  'nines': ['Fill-a-Pix', 'Fillapix', 'Count and Darken', 'ArtMosaico', 'Nurie', 'Філл-а-пікс', 'Филл-а-пикс'],
   'fence': ['Slitherlink', 'Loopy', 'Fences'],
   'slant': ['Gokigen Naname', 'Gokigen', 'Slant', 'Slants'],
   'pearls': ['Masyu'],

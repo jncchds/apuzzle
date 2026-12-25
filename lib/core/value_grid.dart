@@ -197,6 +197,11 @@ abstract class ValueGridType<P extends ValueGridPuzzle> extends PuzzleType<P, Va
   /// Content of an empty cell (a printed digit...), or null for none.
   Widget? buildEmpty(BuildContext context, P puzzle, Pos pos, double size) => null;
 
+  /// Like [buildEmpty], for content that depends on the whole state (a number
+  /// that fades once it is met).
+  Widget? buildEmptyIn(BuildContext context, P puzzle, ValueGrid state, Pos pos, double size) =>
+      buildEmpty(context, puzzle, pos, size);
+
   /// Cells outside the board's shape: not drawn, and never touched.
   bool cellHidden(P puzzle, Pos pos) => false;
 
@@ -315,7 +320,7 @@ abstract class ValueGridType<P extends ValueGridPuzzle> extends PuzzleType<P, Va
         } else {
           content = KeyedSubtree(
             key: const ValueKey('empty'),
-            child: buildEmpty(context, p, pos, m.cell) ?? const SizedBox.shrink(),
+            child: buildEmptyIn(context, p, s, pos, m.cell) ?? const SizedBox.shrink(),
           );
         }
         return CellTile(
