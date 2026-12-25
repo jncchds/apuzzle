@@ -6,15 +6,24 @@ import 'cell_grid_board.dart';
 /// with rounded corners.
 /// [regionOf] maps a flat index (r * cols + c) to a region id; or [split]
 /// says directly whether two neighbouring cells get a line between them.
+/// With [edge], the board's edge is only drawn along the cells it accepts.
 class RegionBorders extends StatelessWidget {
-  const RegionBorders({super.key, required this.metrics, this.regionOf, this.split, this.color, this.outer = true})
-    : assert(regionOf != null || split != null);
+  const RegionBorders({
+    super.key,
+    required this.metrics,
+    this.regionOf,
+    this.split,
+    this.color,
+    this.outer = true,
+    this.edge,
+  }) : assert(regionOf != null || split != null);
 
   final BoardMetrics metrics;
   final int Function(int index)? regionOf;
   final bool Function(int a, int b)? split;
   final Color? color;
   final bool outer;
+  final bool Function(int index)? edge;
 
   @override
   Widget build(BuildContext context) => Positioned.fill(
@@ -24,18 +33,20 @@ class RegionBorders extends StatelessWidget {
         split ?? (a, b) => regionOf!(a) != regionOf!(b),
         color ?? Theme.of(context).colorScheme.onSurface,
         outer,
+        edge,
       ),
     ),
   );
 }
 
 class _RegionPainter extends CustomPainter {
-  _RegionPainter(this.m, this.split, this.color, this.outer);
+  _RegionPainter(this.m, this.split, this.color, this.outer, this.edge);
 
   final BoardMetrics m;
   final bool Function(int a, int b) split;
   final Color color;
   final bool outer;
+  final bool Function(int index)? edge;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -46,8 +57,11 @@ class _RegionPainter extends CustomPainter {
     double vx(int c) => c < cols ? m.x(c) - half : m.x(cols - 1) + m.cell + half;
     double vy(int r) => r < rows ? m.y(r) - half : m.y(rows - 1) + m.cell + half;
     // Lines along the lattice: below row r - 1 from column c, and right of column c - 1 from row r.
-    bool across(int r, int c) => r == 0 || r == rows ? outer : split((r - 1) * cols + c, r * cols + c);
-    bool down(int r, int c) => c == 0 || c == cols ? outer : split(r * cols + c - 1, r * cols + c);
+    bool rim(int i) => outer && (edge == null || edge!(i));
+    bool across(int r, int c) =>
+        r == 0 || r == rows ? rim((r == 0 ? 0 : rows - 1) * cols + c) : split((r - 1) * cols + c, r * cols + c);
+    bool down(int r, int c) =>
+        c == 0 || c == cols ? rim(r * cols + (c == 0 ? 0 : cols - 1)) : split(r * cols + c - 1, r * cols + c);
 
     // A lone bend becomes an arc; where three or four lines meet, the inner corners are filled in.
     final lines = Path(), fillets = Path();

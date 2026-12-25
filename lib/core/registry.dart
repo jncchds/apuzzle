@@ -8,6 +8,7 @@ import '../puzzles/straights/straights_type.dart';
 import '../puzzles/blocks/blocks_type.dart';
 import '../puzzles/ripples/ripples_type.dart';
 import '../puzzles/cages/cages_type.dart';
+import '../puzzles/cavern/cavern_type.dart';
 import '../puzzles/chambers/chambers_type.dart';
 import '../puzzles/lookout/lookout_type.dart';
 import '../puzzles/slabs/slabs_type.dart';
@@ -133,6 +134,7 @@ const List<PuzzleType> puzzleTypes = [
   LayersType(),
   ChambersType(),
   LookoutType(),
+  CavernType(),
   RampartType(),
   WaymarksType(),
   IslandsType(),
@@ -249,6 +251,7 @@ const List<PuzzleCategory> puzzleCategories = [
       PuzzleFamily('layers', [LayersType()]),
       PuzzleFamily('chambers', [ChambersType()]),
       PuzzleFamily('lookout', [LookoutType()]),
+      PuzzleFamily('cavern', [CavernType()]),
       PuzzleFamily('rampart', [RampartType()]),
       PuzzleFamily('islands', [IslandsType()]),
       PuzzleFamily('lamps', [LampsType()]),

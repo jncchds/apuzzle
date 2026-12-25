@@ -8351,4 +8351,156 @@ class AppLocalizationsDe extends AppLocalizations {
   String exNinesFailPair(Object clue, int count, Object other, int count2) {
     return 'Aber dann können die $count in $clue und die $count2 in $other nicht beide stimmen: Die eine braucht in den gemeinsamen Feldern mehr geschwärzte, als die andere erlaubt.';
   }
+
+  @override
+  String get cavernName => 'Grotte';
+
+  @override
+  String get cavernTagline => 'Fülle Fels vom Rand her auf, bis jede Zahl so viele freie Felder sieht, wie sie sagt';
+
+  @override
+  String get cavernRules =>
+      '• Fülle einige Felder mit Fels. Der Umriss rückt mit und zeigt, was noch frei ist.\n• Jede Zahl sagt, wie viele freie Felder sie waagrecht und senkrecht sieht, sich selbst mitgezählt: entlang ihrer Zeile und Spalte bis zum ersten Fels oder zum Rand.\n• Felder mit Zahlen sind nie Fels.\n• Die freien Felder bilden ein Gebiet, Seite an Seite verbunden.\n• Jeder Fels erreicht den Rand des Gitters über anderen Fels, Seite an Seite. Losen Fels im Inneren gibt es nicht.\n\nTippe auf ein Feld, um zu wechseln: Fels → Punkt (deine Notiz „frei“) → leer. Rechtsklick wechselt zurück. Wische, um mehrere Felder zu füllen. Langes Drücken setzt Punkte in jedes Feld, das eine Zahl sieht, sobald Fels ihren Blick genau bei ihrer Zahl abschließt, und füllt die Felder, die Fels von den Zahlen abschneidet. Punkte sind freiwillig: Das Rätsel ist gelöst, sobald die richtigen Felder Fels sind.';
+
+  @override
+  String get tutCavern1 =>
+      'Jede Zahl zählt die freien Felder, die sie entlang ihrer Zeile und Spalte sieht, sich selbst mitgezählt, bis zum ersten Fels oder zum Rand. Zahlen selbst sind nie Fels. Die 4 sieht schon vier Felder: sich selbst, die 2 daneben und die zwei 3en darunter. Also endet ihr Blick links: Tippe auf dieses Feld, um es mit Fels zu füllen. Auch die anderen Zahlen sehen schon genug, also schließe ihre Blicke ab.';
+
+  @override
+  String get tutCavern2 =>
+      'Zähle, wie weit eine Zahl höchstens sehen kann. Die 5 könnte höchstens fünf Felder sehen: sich selbst und die vier um sie herum. Also sind alle davon frei. Jetzt sieht jede 3 ihre drei Felder, und Fels in den Ecken schließt ihren Blick ab. Löse dann das Gitter.';
+
+  @override
+  String get tutCavern3 =>
+      'Die freien Felder bilden ein Gebiet, Seite an Seite verbunden. Setze zuerst Fels neben die 3en. Die Ecke unten rechts sieht dann keine Zahl, aber Fels schneidet sie von den freien Feldern ab, also ist auch dort Fels.';
+
+  @override
+  String get tutCavern4 =>
+      'Jeder Fels muss den Rand des Gitters über anderen Fels erreichen, Seite an Seite. Sobald die 2 ihren Blick abgeschlossen hat, bleibt dem Fels über der unteren Zahlenreihe nur ein Weg zum Rand: das markierte Feld. Löse dann das Gitter.';
+
+  @override
+  String get tutCavern5 =>
+      'Jetzt ein echtes Gitter. Beginne mit Zahlen, die gerade so weit genug sehen können, und mit Zahlen, die schon alles sehen, was sie dürfen. Suche dann nach Fels, dem nur ein Weg zum Rand bleibt.';
+
+  @override
+  String get tutCavernS1 =>
+      'Freie Felder berühren sich nie nur an einer Ecke, und Fels auch nicht: Der Umweg, der sie verbindet, würde eines der beiden anderen Felder einschließen. Sind also zwei Felder über Eck frei und ist eines der Felder dazwischen Fels, dann ist das andere frei. Für Fels gilt dasselbe. Achte auf die markierten Felder.';
+
+  @override
+  String get tutCavernS2 =>
+      'Probiere jede Art, die Zahl auf ihre vier Richtungen aufzuteilen, wobei jeder Blick am Rand oder an einem Feld endet, das Fels sein kann. Ein Feld, das jede Art sieht, ist frei, ein Feld, an dem jede Art endet, ist Fels. Suche auch nach Engstellen: Ein Feld, das die freien Felder in zwei Teile schneiden würde, ist frei, und ein Feld, das für einen Fels der einzige Weg zum Rand ist, ist Fels.';
+
+  @override
+  String get tutCavernS3 =>
+      'Ein schweres Gitter. Wenn du feststeckst, fülle ein Feld mit Fels und sieh, was daraus folgt: Sieht eine Zahl dann zu wenige oder zu viele Felder, werden freie Felder abgeschnitten oder wird Fels eingeschlossen, dann ist dieses Feld frei.';
+
+  @override
+  String exCavernSupposeRock(Object cell) {
+    return 'Angenommen, $cell wäre Fels.';
+  }
+
+  @override
+  String exCavernSupposeOpen(Object cell) {
+    return 'Angenommen, $cell wäre frei.';
+  }
+
+  @override
+  String exCavernRefutedRock(Object cell) {
+    return '$cell ist frei: Fels führt dort zu einem Widerspruch.';
+  }
+
+  @override
+  String exCavernRefutedOpen(Object cell) {
+    return '$cell ist Fels: Freilassen führt zu einem Widerspruch.';
+  }
+
+  @override
+  String exCavernReach(Object cell, Object clue, int count) {
+    return '$cell ist frei: Die $count in $clue sieht in den anderen Richtungen nicht genug Felder, also sieht sie mindestens bis hierher.';
+  }
+
+  @override
+  String exCavernClose(Object cell, Object clue, int count) {
+    return '$cell ist Fels: Die $count in $clue sieht in dieser Richtung schon so viele Felder, wie sie darf, also endet ihr Blick hier.';
+  }
+
+  @override
+  String exCavernCornerOpen(Object cell, Object a, Object b) {
+    return '$cell ist frei: Sonst würden sich die freien Felder $a und $b hier nur an der Ecke berühren, und der Umweg, der sie verbindet, würde einen der Felsen dazwischen einschließen.';
+  }
+
+  @override
+  String exCavernCornerRock(Object cell, Object a, Object b) {
+    return '$cell ist Fels: Sonst würden sich die Felsen $a und $b hier nur an der Ecke berühren, und die freien Felder dazwischen, außen herum verbunden, würden einen davon einschließen.';
+  }
+
+  @override
+  String exCavernExitOpen(Object cell, Object other) {
+    return '$cell ist frei: Es ist der einzige Weg von $other zu den anderen freien Feldern.';
+  }
+
+  @override
+  String exCavernExitRock(Object cell, Object other) {
+    return '$cell ist Fels: Es ist der einzige Weg vom Fels in $other zum Rand.';
+  }
+
+  @override
+  String exCavernSealedOpen(Object cell) {
+    return '$cell ist frei: Freie Felder schneiden es vom Rand ab, und Fels muss den Rand erreichen.';
+  }
+
+  @override
+  String exCavernSealedRock(Object cell) {
+    return '$cell ist Fels: Fels schneidet es schon von den anderen freien Feldern ab.';
+  }
+
+  @override
+  String exCavernWaysOpen(Object cell, Object clue, int count) {
+    return '$cell ist frei: Jede Art, wie die $count in $clue genau $count Felder sieht, sieht dieses Feld.';
+  }
+
+  @override
+  String exCavernWaysRock(Object cell, Object clue, int count) {
+    return '$cell ist Fels: Jede Art, wie die $count in $clue genau $count Felder sieht, endet hier.';
+  }
+
+  @override
+  String exCavernCutOpen(Object cell) {
+    return '$cell ist frei: Fels würde hier die freien Felder in zwei Teile schneiden.';
+  }
+
+  @override
+  String exCavernCutRock(Object cell) {
+    return '$cell ist Fels: Wäre es frei, könnte ein Fels den Rand nicht mehr erreichen.';
+  }
+
+  @override
+  String exCavernFailMany(Object clue, int count) {
+    return 'Aber dann sieht die $count in $clue mehr als $count Felder.';
+  }
+
+  @override
+  String exCavernFailFew(Object clue, int count) {
+    return 'Aber dann kann die $count in $clue keine $count Felder sehen.';
+  }
+
+  @override
+  String exCavernFailCorner(Object a, Object b, Object c, Object d) {
+    return 'Aber dann berühren sich $a und $b nur an der Ecke, ebenso $c und $d: Ein Fels ist eingeschlossen, oder die freien Felder sind zerschnitten.';
+  }
+
+  @override
+  String exCavernFailWays(Object clue, int count) {
+    return 'Aber dann kann die $count in $clue nicht genau $count Felder sehen: Kein Blick der richtigen Länge endet am Rand oder an einem Feld, das Fels sein kann.';
+  }
+
+  @override
+  String exCavernFailApart(Object a, Object b) {
+    return 'Aber dann sind $a und $b voneinander abgeschnitten.';
+  }
+
+  @override
+  String exCavernFailShut(Object a) {
+    return 'Aber dann erreicht der Fels in $a den Rand nicht.';
+  }
 }

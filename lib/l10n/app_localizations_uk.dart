@@ -8446,4 +8446,181 @@ class AppLocalizationsUk extends AppLocalizations {
   String exNinesFailPair(Object clue, int count, Object other, int count2) {
     return 'Але тоді число $count у $clue і число $count2 у $other не можуть бути правильними разом: одному треба у спільних клітинках більше зафарбованих, ніж допускає інше.';
   }
+
+  @override
+  String get cavernName => 'Грот';
+
+  @override
+  String get cavernTagline =>
+      'Заповнюйте скелею від краю, доки кожне число бачитиме стільки вільних клітинок, скільки каже';
+
+  @override
+  String get cavernRules =>
+      '• Заповніть деякі клітинки скелею. Контур рухається разом із нею й показує, що ще вільне.\n• Кожне число показує, скільки вільних клітинок воно бачить по горизонталі й вертикалі, разом із собою: уздовж свого рядка і стовпця до першої скелі або краю.\n• У клітинках із числами скелі не буває.\n• Вільні клітинки утворюють одну область, з\'єднану сторонами.\n• Кожна скеля дістається краю поля через інші скелі, сторона до сторони. Окремих скель усередині немає.\n\nТоркніться клітинки, щоб перебрати: скеля → крапка (ваша позначка «вільна») → порожньо. Правий клік перебирає назад. Проведіть пальцем, щоб заповнити кілька клітинок. Довге натискання ставить крапки в кожній клітинці, яку бачить число, коли скеля вже обмежила його погляд рівно його числом, і заповнює клітинки, які скеля відрізала від чисел. Крапки необов\'язкові: головоломку розв\'язано, щойно скеля стоїть у потрібних клітинках.';
+
+  @override
+  String get tutCavern1 =>
+      'Кожне число рахує вільні клітинки, які воно бачить уздовж свого рядка і стовпця, разом із собою, до першої скелі або краю. Самі числа ніколи не стають скелею. 4 вже бачить чотири клітинки: себе, 2 поруч і дві 3 під собою. Тож ліворуч її погляд зупиняється: торкніться тієї клітинки, щоб заповнити її скелею. Іншим числам теж уже досить, тож закрийте і їхні погляди.';
+
+  @override
+  String get tutCavern2 =>
+      'Порахуйте, як далеко число може бачити щонайбільше. 5 могла б бачити щонайбільше п\'ять клітинок: себе і чотири навколо. Тож усі вони вільні. Тепер кожна 3 бачить свої три клітинки, і скеля в кутах закриває їхній погляд. Розв\'яжіть поле до кінця.';
+
+  @override
+  String get tutCavern3 =>
+      'Вільні клітинки утворюють одну область, з\'єднану сторонами. Спершу поставте скелю поруч із трійками. Нижній правий кут тоді не бачить жодне число, але скеля відрізає його від вільних клітинок, тож там теж скеля.';
+
+  @override
+  String get tutCavern4 =>
+      'Кожна скеля має дістатися краю поля через інші скелі, сторона до сторони. Коли 2 закриє свій погляд, скеля над нижнім рядом із числами матиме лише один шлях до краю: виділену клітинку. Розв\'яжіть поле до кінця.';
+
+  @override
+  String get tutCavern5 =>
+      'Тепер справжнє поле. Почніть із чисел, які ледве бачать досить далеко, і з тих, що вже бачать усе, що можуть. Потім шукайте скелі, яким лишився один шлях до краю.';
+
+  @override
+  String get tutCavernS1 =>
+      'Вільні клітинки ніколи не торкаються лише кутами, і скелі теж: обхідний шлях, що їх з\'єднує, замкнув би одну з двох інших клітинок. Тож коли дві клітинки навскіс вільні, а одна з клітинок між ними — скеля, то друга вільна. Так само і зі скелями. Придивіться до виділених клітинок.';
+
+  @override
+  String get tutCavernS2 =>
+      'Перебирайте всі способи розподілити число між чотирма напрямками так, щоб кожен погляд закінчувався на краю або на клітинці, де може бути скеля. Клітинка, яку бачить кожен спосіб, вільна; де зупиняється кожен спосіб, там скеля. Шукайте й вузькі місця: клітинка, яка розрізала б вільні клітинки надвоє, вільна, а клітинка, що є для якоїсь скелі єдиним шляхом до краю, — скеля.';
+
+  @override
+  String get tutCavernS3 =>
+      'Складне поле. Коли застрягнете, заповніть клітинку скелею й дивіться, що буде далі: якщо якесь число бачить замало чи забагато клітинок, якісь вільні клітинки відрізано або якусь скелю замкнено, ця клітинка вільна.';
+
+  @override
+  String exCavernSupposeRock(Object cell) {
+    return 'Припустімо, $cell — скеля.';
+  }
+
+  @override
+  String exCavernSupposeOpen(Object cell) {
+    return 'Припустімо, $cell вільна.';
+  }
+
+  @override
+  String exCavernRefutedRock(Object cell) {
+    return '$cell вільна: скеля тут веде до суперечності.';
+  }
+
+  @override
+  String exCavernRefutedOpen(Object cell) {
+    return '$cell — скеля: якщо лишити вільною, виникне суперечність.';
+  }
+
+  @override
+  String exCavernReach(Object cell, Object clue, int count) {
+    return '$cell вільна: число $count у $clue не бачить досить клітинок в інших напрямках, тож бачить щонайменше аж сюди.';
+  }
+
+  @override
+  String exCavernClose(Object cell, Object clue, int count) {
+    return '$cell — скеля: число $count у $clue вже бачить у цьому напрямку стільки клітинок, скільки може, тож його погляд зупиняється тут.';
+  }
+
+  @override
+  String exCavernCornerOpen(Object cell, Object a, Object b) {
+    return '$cell вільна: інакше вільні клітинки $a і $b торкалися б тут лише кутами, а обхідний шлях, що їх з\'єднує, замкнув би одну зі скель між ними.';
+  }
+
+  @override
+  String exCavernCornerRock(Object cell, Object a, Object b) {
+    return '$cell — скеля: інакше скелі $a і $b торкалися б тут лише кутами, а вільні клітинки між ними, з\'єднані в обхід, замкнули б одну з них.';
+  }
+
+  @override
+  String exCavernExitOpen(Object cell, Object other) {
+    return '$cell вільна: це єдиний шлях від $other до інших вільних клітинок.';
+  }
+
+  @override
+  String exCavernExitRock(Object cell, Object other) {
+    return '$cell — скеля: це єдиний шлях від скелі в $other до краю.';
+  }
+
+  @override
+  String exCavernSealedOpen(Object cell) {
+    return '$cell вільна: вільні клітинки відрізають її від краю, а скеля має діставатися краю.';
+  }
+
+  @override
+  String exCavernSealedRock(Object cell) {
+    return '$cell — скеля: скеля вже відрізає її від інших вільних клітинок.';
+  }
+
+  @override
+  String exCavernWaysOpen(Object cell, Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count клітинки',
+      many: '$count клітинок',
+      few: '$count клітинки',
+      one: '$count клітинку',
+    );
+    return '$cell вільна: її бачить кожен спосіб, у який число $count у $clue бачить рівно $_temp0.';
+  }
+
+  @override
+  String exCavernWaysRock(Object cell, Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count клітинки',
+      many: '$count клітинок',
+      few: '$count клітинки',
+      one: '$count клітинку',
+    );
+    return '$cell — скеля: кожен спосіб, у який число $count у $clue бачить рівно $_temp0, зупиняє його погляд тут.';
+  }
+
+  @override
+  String exCavernCutOpen(Object cell) {
+    return '$cell вільна: скеля тут розрізала б вільні клітинки надвоє.';
+  }
+
+  @override
+  String exCavernCutRock(Object cell) {
+    return '$cell — скеля: якби вона була вільною, якась скеля вже не дісталася б краю.';
+  }
+
+  @override
+  String exCavernFailMany(Object clue, int count) {
+    return 'Але тоді число $count у $clue бачить більше клітинок, ніж $count.';
+  }
+
+  @override
+  String exCavernFailFew(Object clue, int count) {
+    return 'Але тоді число $count у $clue не бачить достатньо клітинок: менше ніж $count.';
+  }
+
+  @override
+  String exCavernFailCorner(Object a, Object b, Object c, Object d) {
+    return 'Але тоді $a і $b торкаються лише кутами, і $c і $d теж: одну зі скель замкнено або вільні клітинки розрізано.';
+  }
+
+  @override
+  String exCavernFailWays(Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count клітинки',
+      many: '$count клітинок',
+      few: '$count клітинки',
+      one: '$count клітинку',
+    );
+    return 'Але тоді число $count у $clue не може бачити рівно $_temp0: жоден погляд потрібної довжини не закінчується на краю чи на клітинці, де може бути скеля.';
+  }
+
+  @override
+  String exCavernFailApart(Object a, Object b) {
+    return 'Але тоді $a і $b відрізано одна від одної.';
+  }
+
+  @override
+  String exCavernFailShut(Object a) {
+    return 'Але тоді скеля в $a не може дістатися краю.';
+  }
 }

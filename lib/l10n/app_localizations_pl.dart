@@ -8416,4 +8416,188 @@ class AppLocalizationsPl extends AppLocalizations {
   String exNinesFailPair(Object clue, int count, Object other, int count2) {
     return 'Ale wtedy liczba $count w $clue i liczba $count2 w $other nie mogą się zgadzać jednocześnie: jedna potrzebuje we wspólnych polach więcej zamalowanych, niż dopuszcza druga.';
   }
+
+  @override
+  String get cavernName => 'Grota';
+
+  @override
+  String get cavernTagline => 'Wypełniaj skałą od krawędzi, aż każda liczba zobaczy tyle wolnych pól, ile mówi';
+
+  @override
+  String get cavernRules =>
+      '• Wypełnij niektóre pola skałą. Obrys przesuwa się razem z nią i pokazuje, co jest jeszcze wolne.\n• Każda liczba mówi, ile wolnych pól widzi w poziomie i w pionie, licząc siebie: wzdłuż swojego wiersza i kolumny aż do pierwszej skały lub krawędzi.\n• Na polach z liczbami nigdy nie ma skały.\n• Wolne pola tworzą jeden obszar, połączony bokami.\n• Każda skała sięga krawędzi planszy przez inne skały, bok do boku. W środku nie ma luźnych skał.\n\nDotknij pola, aby przełączać: skała → kropka (twoja notatka „wolne”) → puste. Prawy przycisk przełącza wstecz. Przesuń palcem, aby wypełnić kilka pól. Długie naciśnięcie stawia kropki na każdym polu, które widzi liczba, gdy skała zamknęła już jej widok dokładnie na jej wartości, i wypełnia pola, które skała odcięła od liczb. Kropki są opcjonalne: łamigłówka jest rozwiązana, gdy skała stoi na właściwych polach.';
+
+  @override
+  String get tutCavern1 =>
+      'Każda liczba liczy wolne pola, które widzi wzdłuż swojego wiersza i kolumny, łącznie z sobą, aż do pierwszej skały lub krawędzi. Same liczby nigdy nie są skałą. 4 widzi już cztery pola: siebie, 2 obok i dwie 3 pod sobą. Jej widok kończy się więc po lewej: dotknij tego pola, aby wypełnić je skałą. Pozostałe liczby też widzą już dość, więc zamknij ich widoki.';
+
+  @override
+  String get tutCavern2 =>
+      'Policz, jak daleko liczba może widzieć najwyżej. 5 mogłaby widzieć najwyżej pięć pól: siebie i cztery wokół. Wszystkie są więc wolne. Teraz każda 3 widzi swoje trzy pola, a skała w rogach zamyka jej widok. Dokończ planszę.';
+
+  @override
+  String get tutCavern3 =>
+      'Wolne pola tworzą jeden obszar, połączony bokami. Najpierw postaw skałę obok trójek. Prawego dolnego rogu nie widzi wtedy żadna liczba, ale skała odcina go od wolnych pól, więc tam też jest skała.';
+
+  @override
+  String get tutCavern4 =>
+      'Każda skała musi sięgać krawędzi planszy przez inne skały, bok do boku. Gdy 2 zamknie swój widok, skała nad dolnym rzędem z liczbami ma już tylko jedną drogę do krawędzi: wyróżnione pole. Dokończ planszę.';
+
+  @override
+  String get tutCavern5 =>
+      'Teraz prawdziwa plansza. Zacznij od liczb, które ledwo widzą wystarczająco daleko, i od tych, które widzą już wszystko, co mogą. Potem szukaj skał, którym została jedna droga do krawędzi.';
+
+  @override
+  String get tutCavernS1 =>
+      'Wolne pola nigdy nie stykają się samymi rogami i skały też nie: okrężna droga, która je łączy, zamknęłaby jedno z dwóch pozostałych pól. Gdy więc dwa pola na ukos są wolne, a jedno z pól między nimi to skała, drugie jest wolne. Tak samo jest ze skałami. Przyjrzyj się wyróżnionym polom.';
+
+  @override
+  String get tutCavernS2 =>
+      'Sprawdzaj każdy sposób rozdzielenia liczby między cztery kierunki tak, by każdy widok kończył się na krawędzi lub na polu, na którym może być skała. Pole widziane w każdym sposobie jest wolne, a tam, gdzie zatrzymuje się każdy sposób, jest skała. Szukaj też wąskich miejsc: pole, które przecięłoby wolne pola na dwie części, jest wolne, a pole, które jest dla jakiejś skały jedyną drogą do krawędzi, to skała.';
+
+  @override
+  String get tutCavernS3 =>
+      'Trudna plansza. Gdy utkniesz, wypełnij pole skałą i zobacz, co dalej: jeśli jakaś liczba widzi wtedy za mało lub za dużo pól, jakieś wolne pola zostaną odcięte albo jakaś skała zostanie zamknięta, to pole jest wolne.';
+
+  @override
+  String exCavernSupposeRock(Object cell) {
+    return 'Załóżmy, że $cell to skała.';
+  }
+
+  @override
+  String exCavernSupposeOpen(Object cell) {
+    return 'Załóżmy, że $cell jest wolne.';
+  }
+
+  @override
+  String exCavernRefutedRock(Object cell) {
+    return '$cell jest wolne: skała tutaj prowadzi do sprzeczności.';
+  }
+
+  @override
+  String exCavernRefutedOpen(Object cell) {
+    return '$cell to skała: pozostawienie wolnego pola prowadzi do sprzeczności.';
+  }
+
+  @override
+  String exCavernReach(Object cell, Object clue, int count) {
+    return '$cell jest wolne: liczba $count w $clue nie widzi dość pól w innych kierunkach, więc widzi co najmniej aż dotąd.';
+  }
+
+  @override
+  String exCavernClose(Object cell, Object clue, int count) {
+    return '$cell to skała: liczba $count w $clue widzi już w tym kierunku tyle pól, ile może, więc jej widok kończy się tutaj.';
+  }
+
+  @override
+  String exCavernCornerOpen(Object cell, Object a, Object b) {
+    return '$cell jest wolne: inaczej wolne pola $a i $b stykałyby się tu tylko rogami, a okrężna droga, która je łączy, zamknęłaby jedną ze skał między nimi.';
+  }
+
+  @override
+  String exCavernCornerRock(Object cell, Object a, Object b) {
+    return '$cell to skała: inaczej skały $a i $b stykałyby się tu tylko rogami, a wolne pola między nimi, połączone okrężną drogą, zamknęłyby jedną z nich.';
+  }
+
+  @override
+  String exCavernExitOpen(Object cell, Object other) {
+    return '$cell jest wolne: to jedyna droga z $other do pozostałych wolnych pól.';
+  }
+
+  @override
+  String exCavernExitRock(Object cell, Object other) {
+    return '$cell to skała: to jedyna droga od skały w $other do krawędzi.';
+  }
+
+  @override
+  String exCavernSealedOpen(Object cell) {
+    return '$cell jest wolne: wolne pola odcinają je od krawędzi, a skała musi sięgać krawędzi.';
+  }
+
+  @override
+  String exCavernSealedRock(Object cell) {
+    return '$cell to skała: skała odcina je już od pozostałych wolnych pól.';
+  }
+
+  @override
+  String exCavernWaysOpen(Object cell, Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pola',
+      many: '$count pól',
+      few: '$count pola',
+      one: '$count pole',
+    );
+    return '$cell jest wolne: widzi je każdy sposób, w jaki liczba $count w $clue widzi dokładnie $_temp0.';
+  }
+
+  @override
+  String exCavernWaysRock(Object cell, Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pola',
+      many: '$count pól',
+      few: '$count pola',
+      one: '$count pole',
+    );
+    return '$cell to skała: każdy sposób, w jaki liczba $count w $clue widzi dokładnie $_temp0, zatrzymuje jej widok tutaj.';
+  }
+
+  @override
+  String exCavernCutOpen(Object cell) {
+    return '$cell jest wolne: skała tutaj przecięłaby wolne pola na dwie części.';
+  }
+
+  @override
+  String exCavernCutRock(Object cell) {
+    return '$cell to skała: gdyby było wolne, jakaś skała nie mogłaby już sięgnąć krawędzi.';
+  }
+
+  @override
+  String exCavernFailMany(Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pola',
+      many: '$count pól',
+      few: '$count pola',
+      one: '$count pole',
+    );
+    return 'Ale wtedy liczba $count w $clue widzi więcej niż $_temp0.';
+  }
+
+  @override
+  String exCavernFailFew(Object clue, int count) {
+    return 'Ale wtedy liczba $count w $clue widzi za mało pól: mniej niż $count.';
+  }
+
+  @override
+  String exCavernFailCorner(Object a, Object b, Object c, Object d) {
+    return 'Ale wtedy $a i $b stykają się tylko rogami, tak samo $c i $d: jedna ze skał jest zamknięta albo wolne pola są rozcięte.';
+  }
+
+  @override
+  String exCavernFailWays(Object clue, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pola',
+      many: '$count pól',
+      few: '$count pola',
+      one: '$count pole',
+    );
+    return 'Ale wtedy liczba $count w $clue nie może widzieć dokładnie $_temp0: żaden widok właściwej długości nie kończy się na krawędzi ani na polu, na którym może być skała.';
+  }
+
+  @override
+  String exCavernFailApart(Object a, Object b) {
+    return 'Ale wtedy $a i $b są od siebie odcięte.';
+  }
+
+  @override
+  String exCavernFailShut(Object a) {
+    return 'Ale wtedy skała w $a nie może sięgnąć krawędzi.';
+  }
 }

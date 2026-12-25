@@ -60,6 +60,8 @@ void main() {
     expect(alt('statue park'), ['quarry']);
     expect(alt('kropki'), ['dots']);
     expect(alt('fill-a-pix'), ['nines']);
+    expect(alt('corral'), ['cavern']);
+    expect(alt('cave'), ['cavern']);
     expect(alt('doppelblock'), ['between']);
     expect(alt('str8ts'), ['straights']);
     expect(alt('yajilin'), ['arrows']);

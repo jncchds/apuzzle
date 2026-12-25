@@ -8381,4 +8381,156 @@ class AppLocalizationsEn extends AppLocalizations {
   String exNinesFailPair(Object clue, int count, Object other, int count2) {
     return 'But then the $count at $clue and the $count2 at $other can\'t both be right: the cells they share would need more shaded cells for one than the other allows.';
   }
+
+  @override
+  String get cavernName => 'Grotto';
+
+  @override
+  String get cavernTagline => 'Fill in rock from the edge until each number sees as many open cells as it says';
+
+  @override
+  String get cavernRules =>
+      '• Fill some cells with rock. The outline moves in with it and shows what is still open.\n• Each number tells how many open cells it sees across and down, itself included: along its row and column, out to the first rock or the edge.\n• Cells with numbers are never rock.\n• The open cells form one area, joined side by side.\n• Every rock reaches the edge of the board through other rock, side by side. There is no loose rock inside.\n\nTap a cell to cycle: rock → dot (your \"this one is open\" note) → empty. Right-click cycles back. Slide to fill several cells. A long press dots every cell a number sees once rock closes its view at its count, and fills the cells that rock cuts off from the numbers. Dots are optional: the puzzle is done once the right cells are rock.';
+
+  @override
+  String get tutCavern1 =>
+      'Each number counts the open cells it sees along its row and column, itself included, up to the first rock or the edge. Numbers are never rock themselves. The 4 already sees four cells: itself, the 2 beside it and the two 3s below. So its view stops on the left: tap that cell to fill it with rock. The other numbers have enough too, so close their views.';
+
+  @override
+  String get tutCavern2 =>
+      'Count how far a number can see at most. The 5 could see five cells at most: itself and the four around it. So all of those are open. Now each 3 sees its three cells, and rock closes its view at the corners. Finish the board.';
+
+  @override
+  String get tutCavern3 =>
+      'The open cells form one area, joined side by side. Fill in rock beside the 3s first. No number sees the bottom-right corner then, but rock cuts it off from the open cells, so it is rock too.';
+
+  @override
+  String get tutCavern4 =>
+      'Every rock must reach the edge of the board through other rock, side by side. Once the 2 has closed its view, the rock above the lower row of numbers has only one way left to the edge: the highlighted cell. Finish the board.';
+
+  @override
+  String get tutCavern5 =>
+      'Now a real board. Start with numbers that can barely see far enough, and with numbers that already see all they may. Then look for rock with one way left to the edge.';
+
+  @override
+  String get tutCavernS1 =>
+      'Open cells never meet only corner to corner, and neither does rock: the way round that joins two of them would shut in one of the other two cells. So when two cells across a corner are open and one of the cells between them is rock, the other one is open. The same goes for rock. Watch for it around the highlighted cells.';
+
+  @override
+  String get tutCavernS2 =>
+      'Try every way to split a number\'s count among its four directions, each view ending at the edge or at a cell that can be rock. A cell every way sees is open, a cell where every way stops is rock. Also look for narrow spots: a cell that would cut the open cells in two is open, and a cell that is some rock\'s only way to the edge is rock.';
+
+  @override
+  String get tutCavernS3 =>
+      'A hard board. When stuck, fill in a cell and follow on: if a number then sees too few or too many cells, some open cells get cut off, or some rock gets shut in, that cell is open.';
+
+  @override
+  String exCavernSupposeRock(Object cell) {
+    return 'Suppose $cell were rock.';
+  }
+
+  @override
+  String exCavernSupposeOpen(Object cell) {
+    return 'Suppose $cell were open.';
+  }
+
+  @override
+  String exCavernRefutedRock(Object cell) {
+    return '$cell is open: rock there leads to a contradiction.';
+  }
+
+  @override
+  String exCavernRefutedOpen(Object cell) {
+    return '$cell is rock: leaving it open leads to a contradiction.';
+  }
+
+  @override
+  String exCavernReach(Object cell, Object clue, int count) {
+    return '$cell is open: the $count at $clue can\'t see enough cells in the other directions, so it sees at least this far.';
+  }
+
+  @override
+  String exCavernClose(Object cell, Object clue, int count) {
+    return '$cell is rock: the $count at $clue already sees as many cells as it may this way, so its view stops here.';
+  }
+
+  @override
+  String exCavernCornerOpen(Object cell, Object a, Object b) {
+    return '$cell is open: otherwise the open cells $a and $b would meet only corner to corner here, and the way round that joins them would shut in one of the rocks between them.';
+  }
+
+  @override
+  String exCavernCornerRock(Object cell, Object a, Object b) {
+    return '$cell is rock: otherwise the rocks $a and $b would meet only corner to corner here, and the open cells between them, joined the other way round, would shut one of them in.';
+  }
+
+  @override
+  String exCavernExitOpen(Object cell, Object other) {
+    return '$cell is open: it is the only way left from $other to the other open cells.';
+  }
+
+  @override
+  String exCavernExitRock(Object cell, Object other) {
+    return '$cell is rock: it is the only way left from the rock at $other to the edge.';
+  }
+
+  @override
+  String exCavernSealedOpen(Object cell) {
+    return '$cell is open: open cells cut it off from the edge, and rock must reach the edge.';
+  }
+
+  @override
+  String exCavernSealedRock(Object cell) {
+    return '$cell is rock: rock already cuts it off from the other open cells.';
+  }
+
+  @override
+  String exCavernWaysOpen(Object cell, Object clue, int count) {
+    return '$cell is open: every way for the $count at $clue to see exactly $count cells sees it.';
+  }
+
+  @override
+  String exCavernWaysRock(Object cell, Object clue, int count) {
+    return '$cell is rock: every way for the $count at $clue to see exactly $count cells stops its view here.';
+  }
+
+  @override
+  String exCavernCutOpen(Object cell) {
+    return '$cell is open: rock there would cut the open cells in two.';
+  }
+
+  @override
+  String exCavernCutRock(Object cell) {
+    return '$cell is rock: if it were open, some rock could no longer reach the edge.';
+  }
+
+  @override
+  String exCavernFailMany(Object clue, int count) {
+    return 'But then the $count at $clue sees more than $count cells.';
+  }
+
+  @override
+  String exCavernFailFew(Object clue, int count) {
+    return 'But then the $count at $clue can\'t see $count cells.';
+  }
+
+  @override
+  String exCavernFailCorner(Object a, Object b, Object c, Object d) {
+    return 'But then $a and $b meet only corner to corner, and so do $c and $d: one of the rocks is shut in, or the open cells are cut apart.';
+  }
+
+  @override
+  String exCavernFailWays(Object clue, int count) {
+    return 'But then the $count at $clue can\'t see exactly $count cells: no view of the right length ends at the edge or at a cell that can be rock.';
+  }
+
+  @override
+  String exCavernFailApart(Object a, Object b) {
+    return 'But then $a and $b are cut off from each other.';
+  }
+
+  @override
+  String exCavernFailShut(Object a) {
+    return 'But then the rock at $a can\'t reach the edge.';
+  }
 }
